@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@config "../../tailwind.config.mjs";
+
+html[dir="rtl"] body,
+html[dir="rtl"] .font-display,
+html[dir="rtl"] .font-headline,
+html[dir="rtl"] .font-title,
+html[dir="rtl"] .font-body,
+html[dir="rtl"] .font-label {
+  font-family: "Vazirmatn", "Instrument Sans", sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+.prose-article h2 {
+  font-family: "Instrument Serif", "Vazirmatn", serif;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.25px;
+  color: #181d17;
+  margin-top: 32px;
+  scroll-margin-top: 96px;
+}
+html[dir="rtl"] .prose-article h2 {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 28px;
+  line-height: 34px;
+}
+.prose-article p {
+  font-family: "Instrument Sans", "Vazirmatn", sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  color: #181d17;
+}
+html[dir="rtl"] .prose-article p {
+  font-family: "Vazirmatn", sans-serif;
+}
+.prose-article ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #3f493f;
+  font-family: "Instrument Sans", "Vazirmatn", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+html[dir="rtl"] .prose-article ul {
+  font-family: "Vazirmatn", sans-serif;
+}
+/* RTL fix: forms plugin hardcodes the select arrow on the right */
+[dir="rtl"] select:not([multiple]) {
+  background-position: left 0.75rem center;
+  padding-inline-start: 0.75rem;
+  padding-inline-end: 2.5rem;
+}

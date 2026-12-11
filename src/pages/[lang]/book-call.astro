@@ -1,0 +1,326 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+import { timeSlots } from '../../data/booking';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'fa' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+const prefix = `/${lang}`;
+
+const fieldClass =
+  'w-full rounded border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 transition-colors';
+const labelClass = 'font-label text-label-lg text-light-on-surface';
+const wrapClass = 'flex flex-col gap-gutter-xs';
+
+const agenda = [t('bookA1'), t('bookA2'), t('bookA3')];
+---
+
+<BaseLayout lang={lang} title={`${t('headerCta')} — ${t('brandName')}`}>
+  <div class="min-h-screen w-full">
+    <Header lang={lang} />
+
+    <main class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Call info & agenda -->
+        <aside class="lg:col-span-5 min-w-0 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrB1OHK_4FB1FTYvNMJ3k6ju2EJwV2xN58qhnjdW19JE7BOahiTMSWpD8-2pX17bAxWOFsPnw-FUrb2SDCHETRVMhCo_0fckipyiBqMKk-Dkvqtpr4hK1YMLI8r8ILI1Qnyiw_NAYsiXOOz7EoE8Eu9V7CJNug8HlusMLcraXQnQH_0PwVN6twC4ko5Wi2vIjrNiSkps9LtxEBU_jkGy0CJ8JtOObzMxUjs6cBghYl6ZdYbrZxT2jWzZ-gxI"
+              alt={t('railName')}
+              class="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0"
+            />
+            <div class="min-w-0">
+              <span class="font-label text-label-sm text-light-primary">{t('bookDur')}</span>
+              <h1 class="font-headline text-headline-md text-light-on-surface">{t('bookTitle')}</h1>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-light-on-surface-variant">{t('bookDesc')}</p>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">{t('bookAgendaTitle')}</span>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+              {agenda.map((item) => (
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right: Day + time picker + form -->
+        <section class="lg:col-span-7 min-w-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Day picker (populated by JS) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">{t('bookPickDay')}</h2>
+            <div
+              id="day-grid"
+              role="group"
+              aria-label={t('bookPickDay')}
+              class="grid grid-cols-3 sm:grid-cols-5 gap-gutter-sm"
+            >
+              <!-- 5 empty skeletons, filled by JS -->
+              <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface animate-pulse h-16"></div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface animate-pulse h-16"></div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface animate-pulse h-16"></div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface animate-pulse h-16"></div>
+              <div class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface animate-pulse h-16"></div>
+            </div>
+          </div>
+
+          <!-- Time slots -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-lg text-light-on-surface">{t('bookPickTime')}</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{t('bookTimezone')}</span>
+            </div>
+            <div
+              id="time-grid"
+              role="group"
+              aria-label={t('bookPickTime')}
+              class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm"
+            >
+              {timeSlots.map((slot, i) => (
+                <button
+                  type="button"
+                  data-value={slot.value}
+                  data-label={slot.label[lang]}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  class={`time-btn py-2.5 px-3 rounded border font-label text-label-sm tabular-nums transition-colors ${
+                    i === 0
+                      ? 'border-light-primary bg-light-secondary-container text-light-on-secondary-container'
+                      : 'border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary'
+                  }`}
+                >
+                  {slot.label[lang]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Form -->
+          <form
+            id="book-form"
+            name="book-call"
+            method="POST"
+            action={`${prefix}/book-call/`}
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            data-select-error={t('bookSelectError')}
+            data-fail-msg={t('bookFail')}
+            class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant"
+          >
+            <!-- Netlify required -->
+            <input type="hidden" name="form-name" value="book-call" />
+            <input type="hidden" name="language" value={lang} />
+            <input type="hidden" name="selected_date" value="" />
+            <input type="hidden" name="selected_time" value="" />
+
+            <p class="hidden" aria-hidden="true">
+              <label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class={wrapClass}>
+                <label for="b-name" class={labelClass}>{t('bookName')}</label>
+                <input
+                  id="b-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder={t('bookNamePlaceholder')}
+                  class={fieldClass}
+                />
+              </div>
+              <div class={wrapClass}>
+                <label for="b-email" class={labelClass}>{t('bookEmail')}</label>
+                <input
+                  id="b-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  dir="ltr"
+                  placeholder={t('bookEmailPlaceholder')}
+                  class={fieldClass}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+              <span>{t('bookConfirm')}</span>
+            </button>
+          </form>
+
+          <div
+            id="book-success"
+            role="status"
+            class="hidden p-gutter-md rounded bg-light-secondary-container text-light-on-secondary-container flex items-center gap-gutter-sm"
+          >
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-md">{t('bookSuccess')}</span>
+          </div>
+        </section>
+      </div>
+
+      <Footer lang={lang} />
+    </main>
+  </div>
+
+  <script>
+    const lang = (document.documentElement.lang || 'en') as 'en' | 'fa';
+    const dayGrid = document.getElementById('day-grid') as HTMLElement | null;
+    const form = document.getElementById('book-form') as HTMLFormElement | null;
+    const success = document.getElementById('book-success');
+    const submitBtn = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+    let selectedDate: string | null = null;
+    let selectedDateLabel: string | null = null;
+    let selectedTime: string | null = (document.querySelector('.time-btn[aria-pressed="true"]') as HTMLElement | null)?.dataset.value ?? null;
+
+    // ── Day generation ──────────────────────────────────────────
+    function nextFiveDays(): Date[] {
+      const days: Date[] = [];
+      const cursor = new Date();
+      cursor.setHours(0, 0, 0, 0);
+      cursor.setDate(cursor.getDate() + 1); // start tomorrow
+      while (days.length < 5) {
+        if (cursor.getDay() !== 5) days.push(new Date(cursor)); // 5 = Friday
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return days;
+    }
+
+    function formatDay(date: Date): { weekday: string; dateLabel: string } {
+      if (lang === 'fa') {
+        return {
+          weekday: new Intl.DateTimeFormat('fa-IR', { weekday: 'long' }).format(date),
+          dateLabel: new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long' }).format(date),
+        };
+      }
+      return {
+        weekday: new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date),
+        dateLabel: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date),
+      };
+    }
+
+    const selectedDayClass =
+      'day-btn p-gutter-sm rounded border font-label text-label-sm transition-colors border-light-primary bg-light-secondary-container text-light-on-secondary-container flex flex-col items-center';
+    const unselectedDayClass =
+      'day-btn p-gutter-sm rounded border font-label text-label-sm transition-colors border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center';
+
+    function renderDays() {
+      if (!dayGrid) return;
+      dayGrid.innerHTML = '';
+
+      nextFiveDays().forEach((date, i) => {
+        const { weekday, dateLabel } = formatDay(date);
+        const iso = date.toISOString().slice(0, 10);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.iso = iso;
+        btn.dataset.label = `${weekday} · ${dateLabel}`;
+        btn.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        btn.className = i === 0 ? selectedDayClass : unselectedDayClass;
+        btn.innerHTML = `
+          <span class="font-label text-label-sm">${weekday}</span>
+          <span class="font-title text-title-md tabular-nums">${dateLabel}</span>
+        `;
+        btn.addEventListener('click', () => selectDay(btn));
+        dayGrid.appendChild(btn);
+
+        if (i === 0) {
+          selectedDate = iso;
+          selectedDateLabel = btn.dataset.label ?? null;
+        }
+      });
+    }
+
+    function selectDay(btn: HTMLButtonElement) {
+      dayGrid?.querySelectorAll<HTMLButtonElement>('.day-btn').forEach((b) => {
+        b.className = unselectedDayClass;
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.className = selectedDayClass;
+      btn.setAttribute('aria-pressed', 'true');
+      selectedDate = btn.dataset.iso ?? null;
+      selectedDateLabel = btn.dataset.label ?? null;
+    }
+
+    // ── Time selection ──────────────────────────────────────────
+    const selectedTimeClass =
+      'time-btn py-2.5 px-3 rounded border font-label text-label-sm tabular-nums transition-colors border-light-primary bg-light-secondary-container text-light-on-secondary-container';
+    const unselectedTimeClass =
+      'time-btn py-2.5 px-3 rounded border font-label text-label-sm tabular-nums transition-colors border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary';
+
+    document.querySelectorAll<HTMLButtonElement>('.time-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll<HTMLButtonElement>('.time-btn').forEach((b) => {
+          b.className = unselectedTimeClass;
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.className = selectedTimeClass;
+        btn.setAttribute('aria-pressed', 'true');
+        selectedTime = btn.dataset.value ?? null;
+      });
+    });
+
+    // ── Init ────────────────────────────────────────────────────
+    renderDays();
+
+    // ── Submit ──────────────────────────────────────────────────
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form || !submitBtn) return;
+
+      if (!selectedDate || !selectedTime) {
+        alert(form.dataset.selectError ?? 'Please select a day and a time slot.');
+        return;
+      }
+
+      (form.querySelector('[name="selected_date"]') as HTMLInputElement).value = selectedDate;
+      (form.querySelector('[name="selected_time"]') as HTMLInputElement).value = selectedTime;
+      (form.querySelector('[name="selected_date_label"]') as HTMLInputElement | null)?.setAttribute('value', selectedDateLabel ?? selectedDate);
+
+      if (import.meta.env.DEV) {
+        form.hidden = true;
+        success?.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        const data = new FormData(form);
+        const body = new URLSearchParams(data as unknown as Record<string, string>).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.hidden = true;
+        success?.classList.remove('hidden');
+      } catch {
+        submitBtn.disabled = false;
+        alert(form.dataset.failMsg ?? 'Booking failed.');
+      }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const prefix = `/${lang}`;
+---
+
+<aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+    <div class="flex items-center gap-gutter-md">
+      <img
+        src="https://lh3.googleusercontent.com/aida/ALJJyrB1OHK_4FB1FTYvNMJ3k6ju2EJwV2xN58qhnjdW19JE7BOahiTMSWpD8-2pX17bAxWOFsPnw-FUrb2SDCHETRVMhCo_0fckipyiBqMKk-Dkvqtpr4hK1YMLI8r8ILI1Qnyiw_NAYsiXOOz7EoE8Eu9V7CJNug8HlusMLcraXQnQH_0PwVN6twC4ko5Wi2vIjrNiSkps9LtxEBU_jkGy0CJ8JtOObzMxUjs6cBghYl6ZdYbrZxT2jWzZ-gxI"
+        alt={t('railName')}
+        class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shrink-0"
+      />
+      <div class="flex flex-col gap-gutter-xs min-w-0">
+        <h2 class="font-title text-title-lg text-light-on-surface">{t('railName')}</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">{t('railRole')}</p>
+      </div>
+    </div>
+
+    <div>
+      <span role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+        <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+        <span>{t('availabilityBadge')}</span>
+      </span>
+    </div>
+
+    <p class="font-body text-body-md text-light-on-surface-variant text-pretty">{t('railBio')}</p>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <a href={`${prefix}/book-call/`} class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+        <span>{t('primaryCta')}</span>
+      </a>
+      <a href="mailto:hosseinspell@gmail.com" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+        <span dir="ltr">{t('emailCta')}</span>
+      </a>
+    </div>
+
+    <div class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-sm">
+      <a href="https://www.linkedin.com/in/hossein-hassannejad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-sm bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-sm text-light-on-surface transition-colors">
+        <span>LinkedIn</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+      </a>
+      <a href="https://github.com/husen-hn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 py-2 px-2 rounded-sm bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-sm text-light-on-surface transition-colors">
+        <span>GitHub</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+      </a>
+    </div>
+  </section>
+</aside>

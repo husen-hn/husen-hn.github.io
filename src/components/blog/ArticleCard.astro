@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../../i18n/ui';
+import { formatReadTime } from '../../lib/format';
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+  lang: Lang;
+}
+const { entry, lang } = Astro.props;
+const prefix = `/${lang}`;
+
+const [entryLang, ...slugParts] = entry.id.split('/');
+const slug = slugParts.join('/');
+---
+
+<a
+  href={`${prefix}/blog/${slug}/`}
+  class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors"
+>
+  <div class="flex flex-col gap-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+        {entry.data.category}
+      </span>
+      <span class="font-label text-label-sm text-light-on-surface-variant">
+        {formatReadTime(entry.data.readTime, lang)}
+      </span>
+    </div>
+    <h3 class="font-title text-title-lg text-light-on-surface">{entry.data.title}</h3>
+    <p class="font-body text-body-md text-light-on-surface-variant">{entry.data.description}</p>
+  </div>
+  <span class="font-label text-label-lg text-light-primary inline-flex items-center gap-1">
+    <span>{lang === 'fa' ? 'مطالعه مقاله' : 'Read article'}</span>
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+  </span>
+</a>

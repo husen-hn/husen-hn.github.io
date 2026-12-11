@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+import {
+  experience,
+  skillGroups,
+  languagesList,
+  keyProjects,
+  contactLinks,
+} from '../../data/resume';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'fa' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+const prefix = `/${lang}`;
+
+const filters = [
+  { key: 'all', label: t('resumeFilterAll') },
+  { key: 'flutter', label: t('resumeFilterFlutter') },
+  { key: 'backend', label: t('resumeFilterBackend') },
+  { key: 'realtime', label: t('resumeFilterRealtime') },
+];
+---
+
+<BaseLayout lang={lang} title={`${t('navResume')} — ${t('brandName')}`}>
+  <div class="min-h-screen w-full">
+    <Header lang={lang} />
+
+    <main class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+
+      <!-- Resume header & controls -->
+      <section class="flex flex-col gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <a href={`${prefix}/`} class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>{t('resumeBack')}</span>
+          </a>
+
+          <button
+            type="button"
+            id="copy-summary-btn"
+            data-copied-label={t('resumeCopied')}
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span id="copy-summary-label">{t('resumeCopySummary')}</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrB1OHK_4FB1FTYvNMJ3k6ju2EJwV2xN58qhnjdW19JE7BOahiTMSWpD8-2pX17bAxWOFsPnw-FUrb2SDCHETRVMhCo_0fckipyiBqMKk-Dkvqtpr4hK1YMLI8r8ILI1Qnyiw_NAYsiXOOz7EoE8Eu9V7CJNug8HlusMLcraXQnQH_0PwVN6twC4ko5Wi2vIjrNiSkps9LtxEBU_jkGy0CJ8JtOObzMxUjs6cBghYl6ZdYbrZxT2jWzZ-gxI"
+              alt={t('railName')}
+              class="w-20 h-20 rounded-lg object-cover border border-light-outline-variant shrink-0"
+            />
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+                  <span>{t('resumeAvailability')}</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">{t('resumeLocation')}</span>
+              </div>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface">
+                {t('railName')}
+              </h1>
+              <p class="font-title text-title-lg text-light-primary">{t('resumeSubtitle')}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">{t('resumeFilterPrompt')}</span>
+            <div class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded bg-light-surface-container border border-light-outline-variant" role="tablist">
+              {filters.map((f, i) => {
+                const active = i === 0;
+                const base = 'cv-filter-btn px-3 py-1.5 rounded-sm font-label text-label-sm transition-colors whitespace-nowrap';
+                const state = active
+                  ? 'bg-light-surface-container-lowest text-light-on-surface'
+                  : 'text-light-on-surface-variant hover:text-light-on-surface';
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={String(active)}
+                    data-filter={f.key}
+                    class={`${base} ${state}`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-column grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left rail -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-light-on-surface">{t('resumeContact')}</h2>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+              {contactLinks.map((c) => (
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">{c.icon}</span>
+                  {c.href ? (
+                    <a href={c.href} dir={c.ltr ? 'ltr' : undefined} class="hover:text-light-primary transition-colors" target={c.href.startsWith('http') ? '_blank' : undefined} rel={c.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                      {c.label}
+                    </a>
+                  ) : (
+                    <span dir={c.ltr ? 'ltr' : undefined} class="tabular-nums">{c.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-light-on-surface">{t('resumeSkills')}</h2>
+            {skillGroups.map((group) => (
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant">{group.label[lang]}</span>
+                <div class="flex flex-wrap gap-gutter-xs" dir="ltr">
+                  {group.items.map((item) => (
+                    <span class="px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm">{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+
+          <section class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface">{t('resumeLanguages')}</h2>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                {languagesList.map((l) => <li>{l[lang]}</li>)}
+              </ul>
+            </div>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-md text-light-on-surface">{t('resumeEducation')}</h2>
+              <p class="font-body text-body-md text-light-on-surface">{t('resumeEduDegree')}</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">{t('resumeEduSchool')}</p>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Main column -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface">{t('resumeSummary')}</h2>
+            <p id="resume-summary-text" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              {t('resumeSummaryBody')}
+            </p>
+          </section>
+
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              {t('resumeExperience')}
+            </h2>
+
+            {experience.map((role) => {
+              const isDetailed = !!role.bullets;
+              const surfaceClass = isDetailed
+                ? 'bg-light-surface-container-lowest'
+                : 'bg-light-surface-container-low';
+              const badgeClass = isDetailed
+                ? 'bg-light-secondary-container text-light-on-secondary-container'
+                : 'bg-light-surface-container text-light-on-surface-variant';
+              const dateColor = isDetailed ? 'text-light-primary' : 'text-light-on-surface-variant';
+
+              return (
+                <article
+                  data-tags={role.tags.join(' ')}
+                  class={`cv-role ${surfaceClass} border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md`}
+                >
+                  <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-lg text-light-on-surface">{role.title[lang]}</h3>
+                      <span class={`font-label text-label-sm tabular-nums ${dateColor}`}>{role.date[lang]}</span>
+                    </div>
+                    <span class={`px-2.5 py-1 rounded-full font-label text-label-sm whitespace-nowrap ${badgeClass}`} dir="ltr">
+                      {role.badge}
+                    </span>
+                  </header>
+                  {role.bullets ? (
+                    <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant list-disc list-inside">
+                      {role.bullets.map((b) => <li>{b[lang]}</li>)}
+                    </ul>
+                  ) : (
+                    <p class="font-body text-body-md text-light-on-surface-variant">{role.paragraph![lang]}</p>
+                  )}
+                </article>
+              );
+            })}
+          </section>
+
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+              {t('resumeProjects')}
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              {keyProjects.map((p) => (
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-md text-light-on-surface" dir="ltr">{p.title}</span>
+                  <p class="font-body text-body-md text-light-on-surface-variant">{p.desc[lang]}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <Footer lang={lang} />
+    </main>
+  </div>
+
+  <script>
+    // Filter experience by tag
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.cv-filter-btn');
+    const roles = document.querySelectorAll<HTMLElement>('.cv-role');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        if (!filter) return;
+
+        filterBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-selected', String(isActive));
+          b.classList.toggle('bg-light-surface-container-lowest', isActive);
+          b.classList.toggle('text-light-on-surface', isActive);
+          b.classList.toggle('text-light-on-surface-variant', !isActive);
+          b.classList.toggle('hover:text-light-on-surface', !isActive);
+        });
+
+        roles.forEach((role) => {
+          const tags = (role.dataset.tags ?? '').split(/\s+/);
+          const visible = filter === 'all' || tags.includes(filter);
+          role.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+
+    // Copy summary
+    const copyBtn = document.getElementById('copy-summary-btn');
+    const copyLabel = document.getElementById('copy-summary-label');
+    copyBtn?.addEventListener('click', async () => {
+      const summary = document.getElementById('resume-summary-text');
+      if (!summary || !copyLabel || !copyBtn) return;
+      const original = copyLabel.textContent ?? '';
+      const copied = copyBtn.dataset.copiedLabel ?? 'Copied!';
+      try {
+        await navigator.clipboard.writeText(summary.textContent ?? '');
+        copyLabel.textContent = copied;
+      } catch {
+        copyLabel.textContent = 'Failed';
+      }
+      setTimeout(() => { copyLabel.textContent = original; }, 1800);
+    });
+  </script>
+</BaseLayout>

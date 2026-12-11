@@ -1,0 +1,13 @@
+---
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md my-gutter-lg">
+  {title && <h2 class="font-title text-title-lg text-light-on-surface">{title}</h2>}
+  <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+    <slot />
+  </ul>
+</section>

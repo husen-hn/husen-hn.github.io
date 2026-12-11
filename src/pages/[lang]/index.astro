@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import IdentityRail from '../../components/IdentityRail.astro';
+import Hero from '../../components/Hero.astro';
+import Metrics from '../../components/Metrics.astro';
+import Capabilities from '../../components/Capabilities.astro';
+import Work from '../../components/Work.astro';
+import BlogPreview from '../../components/BlogPreview.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'fa' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={`${t('brandName')} — ${t('railRole')}`}>
+  <div class="min-h-screen w-full">
+    <Header lang={lang} />
+
+    <main id="top" class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <IdentityRail lang={lang} />
+
+        <div class="lg:col-span-8 flex flex-col gap-section">
+          <div class="flex flex-col gap-gutter-lg">
+            <Hero lang={lang} />
+            <Metrics lang={lang} />
+          </div>
+          <Capabilities lang={lang} />
+          <Work lang={lang} />
+          <BlogPreview lang={lang} />
+          <ContactCTA lang={lang} />
+          <Footer lang={lang} />
+        </div>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

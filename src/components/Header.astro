@@ -1,0 +1,170 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const prefix = `/${lang}`;
+
+const path = Astro.url.pathname;
+const isActive = (segment: string) => path.includes(`/${segment}`);
+
+const desktopNavLink = (segment: string) =>
+  `font-label text-label-lg transition-colors ${
+    isActive(segment)
+      ? 'text-light-primary'
+      : 'text-light-on-surface-variant hover:text-light-primary'
+  }`;
+
+const mobileNavLink = (segment: string) =>
+  `flex items-center px-gutter-md py-3 rounded-sm font-label text-label-lg transition-colors ${
+    isActive(segment)
+      ? 'text-light-primary bg-light-surface-container-low'
+      : 'text-light-on-surface hover:bg-light-surface-container-low'
+  }`;
+
+const openLabel = lang === 'fa' ? 'باز کردن منو' : 'Open menu';
+const closeLabel = lang === 'fa' ? 'بستن منو' : 'Close menu';
+const dialogLabel = lang === 'fa' ? 'منوی سایت' : 'Site navigation';
+
+const navItems = [
+  { href: `${prefix}/how-i-help/`, segment: 'how-i-help', label: t('navCapabilities') },
+  { href: `${prefix}/blog/`, segment: 'blog', label: t('navBlog') },
+  { href: `${prefix}/resume/`, segment: 'resume', label: t('navResume') },
+  { href: `${prefix}/contact/`, segment: 'contact', label: t('navContact') },
+];
+---
+
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+
+    <!-- Brand -->
+    <a href={`${prefix}/`} class="flex items-center gap-gutter-sm min-w-0 text-light-on-surface hover:text-light-primary transition-colors">
+      <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+      <span class="font-title text-title-md truncate">{t('brandName')}</span>
+    </a>
+
+    <!-- Desktop nav (md+) -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+      {navItems.map(({ href, segment, label }) => (
+        <a href={href} class={desktopNavLink(segment)}>{label}</a>
+      ))}
+    </nav>
+
+    <!-- Right side: Desktop CTA (md+) + Mobile hamburger (< md) -->
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <a
+        href={`${prefix}/book-call/`}
+        class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors whitespace-nowrap"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+        <span>{t('headerCta')}</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-open"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors"
+        aria-label={openLabel}
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 hidden md:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label={dialogLabel}
+>
+  <div
+    id="mobile-menu-backdrop"
+    class="absolute inset-0 bg-light-on-surface/40"
+    aria-hidden="true"
+  ></div>
+
+  <aside class="relative ms-auto h-full w-80 max-w-[85vw] bg-light-surface border-s border-light-outline-variant flex flex-col shadow-xl">
+    <!-- Drawer header -->
+    <div class="flex items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+      <a href={`${prefix}/`} class="flex items-center gap-gutter-sm min-w-0 text-light-on-surface">
+        <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+        <span class="font-title text-title-md truncate">{t('brandName')}</span>
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface hover:bg-light-surface-container-low transition-colors shrink-0"
+        aria-label={closeLabel}
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Drawer nav -->
+    <nav class="flex flex-col gap-gutter-xs p-gutter-md flex-1 overflow-y-auto" aria-label="Mobile primary">
+      {navItems.map(({ href, segment, label }) => (
+        <a href={href} class={mobileNavLink(segment)}>{label}</a>
+      ))}
+    </nav>
+
+    <!-- Drawer CTA -->
+    <div class="p-gutter-md border-t border-light-outline-variant">
+      <a
+        href={`${prefix}/book-call/`}
+        class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+        <span>{t('headerCta')}</span>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+  const body = document.body;
+  let lastFocused: HTMLElement | null = null;
+
+  function openDrawer() {
+    if (!menu) return;
+    lastFocused = document.activeElement as HTMLElement | null;
+    menu.classList.remove('hidden');
+    openBtn?.setAttribute('aria-expanded', 'true');
+    body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDrawer() {
+    if (!menu) return;
+    menu.classList.add('hidden');
+    openBtn?.setAttribute('aria-expanded', 'false');
+    body.style.overflow = '';
+    lastFocused?.focus();
+  }
+
+  openBtn?.addEventListener('click', openDrawer);
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
+      closeDrawer();
+    }
+  });
+
+  // Auto-close if the viewport crosses into desktop territory
+  const mq = window.matchMedia('(min-width: 768px)');
+  mq.addEventListener('change', (e) => {
+    if (e.matches) closeDrawer();
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  data: Record<string, unknown> | Record<string, unknown>[];
+}
+const { data } = Astro.props;
+
+const items = Array.isArray(data) ? data : [data];
+
+// Combine into a single @graph. Strip per-item @context (Graph inherits it).
+const payload = {
+  '@context': 'https://schema.org',
+  '@graph': items.map((item) => {
+    const { ['@context']: _ctx, ...rest } = item as Record<string, unknown>;
+    return rest;
+  }),
+};
+
+// CRITICAL: escape < so `</script>` inside string values can never break out
+const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

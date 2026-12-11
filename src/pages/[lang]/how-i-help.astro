@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+import { packages, processSteps } from '../../data/services';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'fa' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+const prefix = `/${lang}`;
+
+const tagClass = (color: 'green' | 'orange') =>
+  color === 'orange'
+    ? 'bg-light-tertiary-container text-light-on-tertiary-container'
+    : 'bg-light-secondary-container text-light-on-secondary-container';
+---
+
+<BaseLayout lang={lang} title={`${t('navCapabilities')} — ${t('brandName')}`}>
+  <div class="min-h-screen w-full">
+    <Header lang={lang} />
+
+    <main class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-section">
+      <!-- Page Hero -->
+      <section class="max-w-3xl flex flex-col gap-gutter-md">
+        <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider">
+          {t('hiEyebrow')}
+        </span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+          {t('hiTitle')}
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          {t('hiSub')}
+        </p>
+      </section>
+
+      <!-- Three Engagement Packages -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        {packages.map((pkg) => (
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">
+                  {pkg.icon}
+                </span>
+                <span class={`px-2.5 py-1 rounded-full font-label text-label-sm ${tagClass(pkg.tagColor)}`}>
+                  {t(pkg.tagKey)}
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">{t(pkg.titleKey)}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">{t(pkg.descKey)}</p>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                {pkg.bullets.map((bKey) => (
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">
+                      check_circle
+                    </span>
+                    <span>{t(bKey)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href={`${prefix}/book-call/`}
+              class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline self-start"
+            >
+              <span>{t(pkg.ctaKey)}</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          </article>
+        ))}
+      </section>
+
+      <!-- Three-Step Process -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+          {t('processTitle')}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          {processSteps.map((step) => (
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary uppercase">
+                {t(step.labelKey)}
+              </span>
+              <h3 class="font-title text-title-lg text-light-on-surface">{t(step.titleKey)}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">{t(step.descKey)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Footer lang={lang} />
+    </main>
+  </div>
+</BaseLayout>

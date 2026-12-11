@@ -1,0 +1,13 @@
+---
+interface Props {
+  cite?: string;
+}
+const { cite } = Astro.props;
+---
+
+<blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm my-gutter-lg">
+  <p class="font-headline text-headline-md text-light-primary text-balance">
+    <slot />
+  </p>
+  {cite && <cite class="font-label text-label-sm text-light-on-surface-variant not-italic">{cite}</cite>}
+</blockquote>

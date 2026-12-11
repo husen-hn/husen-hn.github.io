@@ -1,0 +1,17 @@
+---
+interface Props {
+  filename: string;
+  badge: string;
+}
+const { filename, badge } = Astro.props;
+---
+
+<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden my-gutter-lg" dir="ltr">
+  <div class="px-gutter-md py-gutter-sm bg-light-surface-container border-b border-light-outline-variant flex items-center justify-between">
+    <span class="font-label text-label-sm text-light-on-surface-variant">{filename}</span>
+    <span class="font-label text-label-sm text-light-primary">{badge}</span>
+  </div>
+  <div class="p-gutter-md overflow-x-auto font-label text-label-sm text-light-on-surface leading-relaxed">
+    <slot />
+  </div>
+</div>

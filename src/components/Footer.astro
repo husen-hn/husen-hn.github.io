@@ -1,0 +1,57 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant">
+
+  <!-- Row 1: copyright + social links -->
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+    <span>
+      © {year} {t('railName')} · {lang === 'fa' ? 'ارومیه' : 'Urmia'}, {lang === 'fa' ? 'ایران' : 'Iran'} · {lang === 'fa' ? 'همکاری ریموت با سراسر دنیا' : 'Remote Worldwide'}
+    </span>
+    <div class="flex items-center gap-gutter-lg">
+      <a href={`/${lang}/resume/`} class="hover:text-light-primary transition-colors">{t('navResume')}</a>
+      <a href="https://www.linkedin.com/in/hossein-hassannejad" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary transition-colors">LinkedIn</a>
+      <a href="https://github.com/husen-hn" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary transition-colors">GitHub</a>
+      <a href="mailto:hosseinspell@gmail.com" class="hover:text-light-primary transition-colors">Email</a>
+    </div>
+  </div>
+
+  <!-- Row 2: license notice -->
+  <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs pt-gutter-sm border-t border-light-outline-variant/60 text-label-sm text-light-on-surface-variant/80">
+    <span class="font-label">{t('footerLicenseLabel')}</span>
+
+    <!-- Code → MIT -->
+    <span class="inline-flex items-center gap-1">
+      <span>{t('footerLicenseCode')}:</span>
+      <a
+        href="https://opensource.org/licenses/MIT"
+        target="_blank"
+        rel="noopener noreferrer license"
+        class="underline hover:text-light-primary transition-colors"
+      >
+        {t('footerLicenseCodeName')}
+      </a>
+    </span>
+
+    <!-- Content → CC BY-NC-SA 4.0 -->
+    <span class="inline-flex items-center gap-1">
+      <span>{t('footerLicenseContent')}:</span>
+      <a
+        href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        target="_blank"
+        rel="noopener noreferrer license"
+        class="underline hover:text-light-primary transition-colors"
+      >
+        {t('footerLicenseContentName')}
+      </a>
+    </span>
+  </div>
+
+</footer>

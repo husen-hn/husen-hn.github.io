@@ -1,0 +1,19 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-md">
+    <span class="font-label text-label-sm text-light-tertiary uppercase tracking-wider">{t('heroEyebrow')}</span>
+    <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+      {t('heroHeadline')}
+    </h1>
+    <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+      {t('heroSub')}
+    </p>
+  </div>
+</section>

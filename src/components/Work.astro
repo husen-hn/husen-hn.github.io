@@ -1,0 +1,57 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { projects } from '../data/projects';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const prefix = `/${lang}`;
+
+function resolveHref(action: typeof projects[number]['action']): string {
+  if (action.type === 'book') return `${prefix}/book-call/`;
+  return action.href ?? '#';
+}
+---
+
+<section id="work" class="flex flex-col gap-gutter-lg">
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">{t('workTitle')}</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">{t('workSubtitle')}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+    {projects.map((p) => {
+      const tagClass = p.tagColor === 'orange'
+        ? 'bg-light-tertiary-container text-light-on-tertiary-container'
+        : 'bg-light-secondary-container text-light-on-secondary-container';
+      const href = resolveHref(p.action);
+      const isExternal = p.action.type !== 'book';
+      return (
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface text-balance">{p.title[lang]}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">{p.meta[lang]}</p>
+              </div>
+              <span class={`px-2.5 py-1 rounded-full font-label text-label-sm shrink-0 ${tagClass}`}>{p.tag[lang]}</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant">{p.desc[lang]}</p>
+          </div>
+          <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant">{p.tech}</span>
+            <a
+              href={href}
+              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline whitespace-nowrap"
+            >
+              <span>{p.action.label[lang]}</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+            </a>
+          </footer>
+        </article>
+      );
+    })}
+  </div>
+</section>
