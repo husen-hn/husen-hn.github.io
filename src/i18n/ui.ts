@@ -95,6 +95,15 @@ export const ui = {
     pkg3L3: "Real-time WebSockets & Jitsi video",
     pkg3Cta: "Request Code Audit",
 
+    pkg4Tag: "AI & Automation",
+    pkg4Title: "AI Agents & RAG",
+    pkg4Desc:
+      "Autonomous LangGraph agents, RAG pipelines, and prompt engineering to automate workflows and ground answers in your own data.",
+    pkg4L1: "LangGraph autonomous agents",
+    pkg4L2: "RAG + vector database retrieval",
+    pkg4L3: "Prompt engineering & evaluation",
+    pkg4Cta: "Start AI Project",
+
     processTitle: "How We Work Together",
     stepLabel1: "Step 1",
     stepLabel2: "Step 2",
@@ -194,9 +203,6 @@ export const ui = {
     bookSelectError: "Please select both a day and a time slot.",
     bookFail: "Booking failed — please email husen.hn@proton.me directly.",
     footerLicenseLabel: "License:",
-    footerLicenseCode: "Code",
-    footerLicenseContent: "Content",
-    footerLicenseCodeName: "MIT",
     footerLicenseContentName: "CC BY-NC-SA 4.0",
   },
   fa: {
@@ -291,6 +297,15 @@ export const ui = {
     pkg3L2: "استانداردسازی API با Dio و Freezed",
     pkg3L3: "امکانات زنده WebSockets و Jitsi",
     pkg3Cta: "درخواست بررسی کد",
+
+    pkg4Tag: "هوش مصنوعی و اتوماسیون",
+    pkg4Title: "ایجنت‌های AI و RAG",
+    pkg4Desc:
+      "ایجنت‌های خودمختار LangGraph، خطوط RAG و مهندسی پرامپت برای اتوماسیون ورک‌فلوها و استوار کردن پاسخ‌ها بر داده‌های خودتان.",
+    pkg4L1: "ایجنت‌های خودمختار LangGraph",
+    pkg4L2: "دریافت اطلاعات RAG و پایگاه داده برداری",
+    pkg4L3: "مهندسی پرامپت و ارزیابی",
+    pkg4Cta: "شروع پروژه AI",
 
     processTitle: "روند همکاری ما",
     stepLabel1: "گام ۱",
@@ -392,9 +407,6 @@ export const ui = {
     bookFail:
       "رزرو ناموفق بود — لطفاً مستقیماً به husen.hn@proton.me ایمیل بزنید.",
     footerLicenseLabel: "مجوز:",
-    footerLicenseCode: "کد",
-    footerLicenseContent: "محتوا",
-    footerLicenseCodeName: "MIT",
     footerLicenseContentName: "CC BY-NC-SA 4.0",
   },
 } as const;

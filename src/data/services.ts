@@ -38,6 +38,15 @@ export const packages: Package[] = [
     bullets: ["pkg3L1", "pkg3L2", "pkg3L3"],
     ctaKey: "pkg3Cta",
   },
+  {
+    icon: "auto_awesome",
+    tagKey: "pkg4Tag",
+    tagColor: "orange",
+    titleKey: "pkg4Title",
+    descKey: "pkg4Desc",
+    bullets: ["pkg4L1", "pkg4L2", "pkg4L3"],
+    ctaKey: "pkg4Cta",
+  },
 ];
 
 export interface Step {
