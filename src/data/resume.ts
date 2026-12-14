@@ -165,28 +165,27 @@ export const languagesList: Bi[] = [
 export interface Project {
   title: string;
   desc: Bi;
+  url?: string | Bi;
 }
 
 export const keyProjects: Project[] = [
   {
-    title: "Nyx Converter · pub.dev",
+    title: "Nyx Converter",
     desc: {
       en: "Published Flutter package for audio/video format, codec, and media transformation.",
       fa: "پکیج منتشرشده فلاتر در pub.dev برای تبدیل فرمت و کدک‌های صوتی و تصویری.",
     },
-  },
-  {
-    title: "ARMINFX · Mobile & Web",
-    desc: {
-      en: "Forex & trading education platform with courses, signals, news, and calculator.",
-      fa: "پلتفرم آموزش فارکس و ترید شامل دوره‌ها، سیگنال‌ها، اخبار و ماشین‌حساب تخصصی.",
-    },
+    url: "https://github.com/xaus-group/nyx_converter",
   },
   {
     title: "Freemake · Flutter App",
     desc: {
       en: "Media conversion app built on Nyx Converter for format and resolution processing.",
       fa: "اپلیکیشن تبدیل رسانه مبتنی بر Nyx Converter با قابلیت تنظیم فرمت و رزولوشن.",
+    },
+    url: {
+      en: "https://cafebazaar.ir/app/com.husen.freemake?l=en",
+      fa: "https://cafebazaar.ir/app/com.husen.freemake",
     },
   },
   {
@@ -195,23 +194,18 @@ export const keyProjects: Project[] = [
       en: "Multilingual meditation app template built with BLoC and intl localization.",
       fa: "قالب چندزبانه اپلیکیشن مدیتیشن با معماری تمیز BLoC و intl.",
     },
+    url: "https://github.com/husen-hn/SilentMoon",
   },
 ];
 
 export const contactLinks = [
   {
     icon: "mail",
-    href: "mailto:hosseinspell@gmail.com",
-    label: "hosseinspell@gmail.com",
+    href: "mailto:husen.hn@proton.me",
+    label: "husen.hn@proton.me",
     ltr: true,
   },
   { icon: "call", href: null, label: "(+98) 933 711 3412", ltr: true },
-  {
-    icon: "public",
-    href: "https://husen.netlify.app",
-    label: "husen.netlify.app",
-    ltr: true,
-  },
   {
     icon: "code",
     href: "https://github.com/husen-hn",

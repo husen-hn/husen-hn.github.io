@@ -38,19 +38,9 @@ const filters = [
       <section class="flex flex-col gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant">
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <a href={`${prefix}/`} class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true" dir="ltr">arrow_back</span>
             <span>{t('resumeBack')}</span>
           </a>
-
-          <button
-            type="button"
-            id="copy-summary-btn"
-            data-copied-label={t('resumeCopied')}
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors"
-          >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
-            <span id="copy-summary-label">{t('resumeCopySummary')}</span>
-          </button>
         </div>
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
@@ -210,12 +200,30 @@ const filters = [
               {t('resumeProjects')}
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-              {keyProjects.map((p) => (
-                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
-                  <span class="font-title text-title-md text-light-on-surface" dir="ltr">{p.title}</span>
-                  <p class="font-body text-body-md text-light-on-surface-variant">{p.desc[lang]}</p>
-                </div>
-              ))}
+              {keyProjects.map((p) => {
+                const projectUrl =
+                  typeof p.url === "string" ? p.url : p.url?.[lang];
+                return (
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                    {projectUrl ? (
+                      <a
+                        href={projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-title text-title-md text-light-primary hover:underline dir-ltr"
+                        dir="ltr"
+                      >
+                        {p.title}
+                      </a>
+                    ) : (
+                      <span class="font-title text-title-md text-light-on-surface" dir="ltr">
+                        {p.title}
+                      </span>
+                    )}
+                    <p class="font-body text-body-md text-light-on-surface-variant">{p.desc[lang]}</p>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
@@ -251,23 +259,6 @@ const filters = [
           role.classList.toggle('hidden', !visible);
         });
       });
-    });
-
-    // Copy summary
-    const copyBtn = document.getElementById('copy-summary-btn');
-    const copyLabel = document.getElementById('copy-summary-label');
-    copyBtn?.addEventListener('click', async () => {
-      const summary = document.getElementById('resume-summary-text');
-      if (!summary || !copyLabel || !copyBtn) return;
-      const original = copyLabel.textContent ?? '';
-      const copied = copyBtn.dataset.copiedLabel ?? 'Copied!';
-      try {
-        await navigator.clipboard.writeText(summary.textContent ?? '');
-        copyLabel.textContent = copied;
-      } catch {
-        copyLabel.textContent = 'Failed';
-      }
-      setTimeout(() => { copyLabel.textContent = original; }, 1800);
     });
   </script>
 </BaseLayout>
