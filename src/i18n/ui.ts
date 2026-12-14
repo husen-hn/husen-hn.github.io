@@ -54,7 +54,7 @@ export const ui = {
       "Real systems running in retail stores, trading communities, and open-source packages.",
     blogTitle: "Founder Notes & Blog",
     blogSubtitle:
-      "Practical writing on product architecture, Flutter, and shipping software — in English and Persian.",
+      "Practical writing on product architecture, Flutter, and shipping software.",
     readMore: "Read article",
     ctaTitle: "Have an idea or product bottleneck?",
     ctaSubtitle:
@@ -117,7 +117,7 @@ export const ui = {
     step3Title: "Launch & Clean Handoff",
     step3Desc:
       "Production deployment, documented Clean Architecture, and optional ongoing retainer support.",
-    blogEyebrow: "Writing in English & فارسی",
+    blogEyebrow: "Specialized Articles",
     blogFeatured: "Featured",
     backToBlog: "Back to all articles",
     copyLink: "Copy article link",
@@ -257,7 +257,7 @@ export const ui = {
       "سیستم‌های واقعی در حال اجرا در فروشگاه‌ها، پلتفرم‌های آموزشی و پکیج‌های متن‌باز.",
     blogTitle: "یادداشت‌ها و وبلاگ تخصصی",
     blogSubtitle:
-      "مقالات کاربردی درباره معماری محصول، فلاتر و ساخت نرم‌افزار به زبان فارسی.",
+      "مقالات کاربردی درباره معماری محصول، فلاتر و ساخت نرم‌افزار.",
     readMore: "خواندن مقاله",
     ctaTitle: "ایده‌ای در سر دارید یا چالش فنی پیش رویتان است؟",
     ctaSubtitle:
@@ -320,7 +320,7 @@ export const ui = {
     step3Title: "انتشار و تحویل تمیز",
     step3Desc:
       "استقرار نهایی، مستندات Clean Architecture و پشتیبانی مستمر در صورت نیاز.",
-    blogEyebrow: "مقالات تخصصی به زبان فارسی",
+    blogEyebrow: "مقالات تخصصی",
     blogFeatured: "مقاله ویژه",
     backToBlog: "بازگشت به همه مقالات",
     copyLink: "کپی لینک مقاله",
