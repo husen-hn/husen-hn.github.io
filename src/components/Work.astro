@@ -48,7 +48,7 @@ function resolveHref(action: typeof projects[number]['action']): string {
                 class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline whitespace-nowrap"
               >
                 <span>{p.action.label[lang]}</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                <span class={`material-symbols-outlined text-title-md ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true">arrow_outward</span>
               </a>
               {p.extraLinks?.map((link) => (
                 <a
@@ -58,7 +58,7 @@ function resolveHref(action: typeof projects[number]['action']): string {
                   class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline whitespace-nowrap"
                 >
                   <span>{link.label[lang]}</span>
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                  <span class={`material-symbols-outlined text-title-md ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true">arrow_outward</span>
                 </a>
               ))}
             </div>

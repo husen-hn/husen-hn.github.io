@@ -32,6 +32,6 @@ const slug = slugParts.join('/');
   </div>
   <span class="font-label text-label-lg text-light-primary inline-flex items-center gap-1">
     <span>{lang === 'fa' ? 'مطالعه مقاله' : 'Read article'}</span>
-    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+    <span class={`material-symbols-outlined text-title-md ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true">arrow_outward</span>
   </span>
 </a>

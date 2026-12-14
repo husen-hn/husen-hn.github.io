@@ -51,7 +51,7 @@ const featuredSlug = featured ? featured.id.split('/').slice(1).join('/') : '';
                 {formatReadTime(featured.data.readTime, lang)} · {featured.data.category}
               </span>
             </div>
-            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">arrow_outward</span>
+            <span class={`material-symbols-outlined text-light-primary text-title-lg ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true">arrow_outward</span>
           </div>
           <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">{featured.data.title}</h2>
           <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">{featured.data.description}</p>

@@ -69,7 +69,7 @@ const tagClass = (color: 'green' | 'orange') =>
               class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline self-start"
             >
               <span>{t(pkg.ctaKey)}</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              <span class={`material-symbols-outlined text-title-md ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true">arrow_outward</span>
             </a>
           </article>
         ))}

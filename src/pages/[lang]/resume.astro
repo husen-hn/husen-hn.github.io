@@ -38,7 +38,7 @@ const filters = [
       <section class="flex flex-col gap-gutter-lg pb-gutter-xl border-b border-light-outline-variant">
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <a href={`${prefix}/`} class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true" dir="ltr">arrow_back</span>
+            <span class={`material-symbols-outlined text-title-md ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true" dir="ltr">arrow_back</span>
             <span>{t('resumeBack')}</span>
           </a>
         </div>

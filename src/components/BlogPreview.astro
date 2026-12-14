@@ -25,7 +25,7 @@ const visible = articlePreviews.filter((a) => a.lang === lang);
             <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">{a.badge}</span>
             <span class="font-label text-label-sm text-light-on-surface-variant">{a.meta}</span>
           </div>
-          <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">arrow_outward</span>
+          <span class={`material-symbols-outlined text-light-primary text-title-lg ${lang === 'fa' ? 'icon-rtl-mirror' : ''}`} aria-hidden="true">arrow_outward</span>
         </header>
         <h3 class="font-title text-title-lg text-light-on-surface">{a.title}</h3>
         <p class="font-body text-body-md text-light-on-surface-variant">{a.desc}</p>
