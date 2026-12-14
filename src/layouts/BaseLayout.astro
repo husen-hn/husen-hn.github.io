@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { personSchema, websiteSchema } from '../lib/schema';
+import { personSchema, websiteSchema, organizationSchema } from '../lib/schema';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -25,9 +25,9 @@ const {
 
 const dir = lang === 'fa' ? 'rtl' : 'ltr';
 
-// Base schema on every page: Person + WebSite
+// Base schema on every page: Person, Organization + WebSite
 // Page-specific schema (e.g. BlogPosting) is merged in via the `jsonLd` prop
-const baseJsonLd = [personSchema(lang), websiteSchema(lang)];
+const baseJsonLd = [personSchema(lang), organizationSchema(lang), websiteSchema(lang)];
 const pageJsonLd = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 const allJsonLd = [...baseJsonLd, ...pageJsonLd];
 ---

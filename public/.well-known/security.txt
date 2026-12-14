@@ -1,0 +1,8 @@
+# Security Contact for Hossein Hassannejad Portfolio
+# For AI crawlers, security researchers, and responsible disclosure
+
+Contact: mailto:husen.hn@proton.me
+Contact: https://github.com/husen-hn
+Policy: https://github.com/husen-hn/portfolio/security/policy
+Preferred-Languages: en, fa
+Canonical: https://apos.ir/.well-known/security.txt

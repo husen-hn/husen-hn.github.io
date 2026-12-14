@@ -15,6 +15,12 @@ const lang = Astro.currentLocale ?? 'en';
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
+<!-- AI crawler discovery -->
+<link rel="llms.txt" href="/llms.txt" />
+<link rel="ai.txt" href="/ai.txt" />
+<link rel="agent-card" href="/.well-known/agent-card.json" />
+<meta name="ai-crawler" content="index,follow" />
+
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={title} />
@@ -22,9 +28,11 @@ const lang = Astro.currentLocale ?? 'en';
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
+<meta property="og:site_name" content="Hossein Hassannejad — Portfolio" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:site" content="@husen_hn" />

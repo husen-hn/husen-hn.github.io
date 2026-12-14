@@ -4,21 +4,21 @@
 
 ## Core Pages
 
-- [Home (EN)](https://your-real-domain.com/en/): Portfolio overview and selected work.
-- [Home (FA)](https://your-real-domain.com/fa/): Persian portfolio overview.
-- [How I Help](https://your-real-domain.com/en/how-i-help/): Services and engagement models.
-- [Resume](https://your-real-domain.com/en/resume/): Interactive CV.
-- [Contact](https://your-real-domain.com/en/contact/): Direct inquiry and channels.
-- [Book a Call](https://your-real-domain.com/en/book-call/): 20-minute discovery call booking.
+- [Home (EN)](https://apos.ir/en/): Portfolio overview and selected work.
+- [Home (FA)](https://apos.ir/fa/): Persian portfolio overview.
+- [How I Help](https://apos.ir/en/how-i-help/): Services and engagement models.
+- [Resume](https://apos.ir/en/resume/): Interactive CV.
+- [Contact](https://apos.ir/en/contact/): Direct inquiry and channels.
+- [Book a Call](https://apos.ir/en/book-call/): 20-minute discovery call booking.
 
 ## Blog (English)
 
-- [Offline-First POS Architecture](https://your-real-domain.com/en/blog/offline-first-pos/): Why local queueing keeps checkouts running.
-- [Flutter & Django at Scale](https://your-real-domain.com/en/blog/flutter-django/): Typed API contracts for mobile + backend.
-- [Nyx Converter Package](https://your-real-domain.com/en/blog/nyx-converter/): Shipping an open-source Flutter media package.
+- [Offline-First POS Architecture](https://apos.ir/en/blog/offline-first-pos/): Why local queueing keeps checkouts running.
+- [Flutter & Django at Scale](https://apos.ir/en/blog/flutter-django/): Typed API contracts for mobile + backend.
+- [Nyx Converter Package](https://apos.ir/en/blog/nyx-converter/): Shipping an open-source Flutter media package.
 
 ## Blog (Persian)
 
-- [Offline-First POS (FA)](https://your-real-domain.com/fa/blog/offline-first-pos/): معماری آفلاین‌فرست برای فروشگاه‌ها.
-- [Flutter MVP (FA)](https://your-real-domain.com/fa/blog/flutter-mvp/): چرا استارتاپ‌ها باید با فلاتر شروع کنند.
-- [Nyx Converter (FA)](https://your-real-domain.com/fa/blog/nyx-converter/): ساخت پکیج رسانه‌ای در فلاتر.
+- [Offline-First POS (FA)](https://apos.ir/fa/blog/offline-first-pos/): معماری آفلاین‌فرست برای فروشگاه‌ها.
+- [Flutter MVP (FA)](https://apos.ir/fa/blog/flutter-mvp/): چرا استارتاپ‌ها باید با فلاتر شروع کنند.
+- [Nyx Converter (FA)](https://apos.ir/fa/blog/nyx-converter/): ساخت پکیج رسانه‌ای در فلاتر.

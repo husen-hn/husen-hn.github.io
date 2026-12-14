@@ -1,7 +1,7 @@
 import type { Lang } from "../i18n/ui";
 
 // ⚠️ Update this to your real domain — must match `site` in astro.config.mjs
-const SITE_URL = "https://your-domain.com";
+const SITE_URL = "https://your-real-domain.com";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -15,7 +15,7 @@ export function personSchema(_lang: Lang) {
     alternateName: "حسین حسن‌نژاد",
     jobTitle: "Flutter & Backend Engineer",
     description:
-      "Software Engineer building production mobile, web, and POS-integrated applications with Flutter, Python, and Django.",
+      "Software Engineer building production mobile, web, and POS-integrated applications with Flutter, Python, and Django. Specialized in AI agents & RAG, LangGraph, Clean Architecture, and BLoC state management.",
     url: SITE_URL,
     image: `${SITE_URL}/og-default.png`,
     knowsLanguage: ["en", "fa"],
@@ -28,6 +28,10 @@ export function personSchema(_lang: Lang) {
       "Django",
       "POS Systems",
       "WebSockets",
+      "AI Agents",
+      "LangGraph",
+      "RAG",
+      "Prompt Engineering",
     ],
     sameAs: [
       "https://github.com/husen-hn",
@@ -46,6 +50,76 @@ export function websiteSchema(lang: Lang) {
     description: "Portfolio, blog, and services of Hossein Hassannejad.",
     inLanguage: lang,
     publisher: { "@id": PERSON_ID },
+  };
+}
+
+export function organizationSchema(lang: Lang) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Hossein Hassannejad",
+    alternateName: "حسین حسن‌نژاد",
+    description:
+      "Flutter & Backend Engineer building production mobile, web, and POS-integrated applications. AI agents & RAG, LangGraph, Clean Architecture, BLoC.",
+    url: SITE_URL,
+    logo: `${SITE_URL}/og-default.png`,
+    inLanguage: lang,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Urmia",
+      addressCountry: "IR",
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        email: "husen.hn@proton.me",
+        contactType: "customer service",
+        availableLanguage: ["en", "fa"],
+      },
+    ],
+    sameAs: [
+      "https://github.com/husen-hn",
+      "https://www.linkedin.com/in/hossein-hassannejad",
+    ],
+  };
+}
+
+export function softwareApplicationSchema(lang: Lang) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Nyx Converter",
+    alternateName: ["nyx_converter", "Nyx Converter Flutter Package"],
+    applicationCategory: "DeveloperTool",
+    operatingSystem: "Flutter",
+    description:
+      "Open-source Flutter package for audio/video format, codec, and resolution transformation.",
+    url: "https://github.com/xaus-group/nyx_converter",
+    applicationSuite: "Freemake",
+    inLanguage: lang,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+  };
+}
+
+export function serviceSchema(lang: Lang) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "AI Agents & RAG",
+    alternateName: "AI Agents and Retrieval-Augmented Generation",
+    description:
+      "Autonomous LangGraph agents, RAG pipelines, and prompt engineering to automate workflows and ground answers in your own data.",
+    serviceType: "AI Consulting",
+    provider: { "@id": PERSON_ID },
+    areaServed: { "@type": "Country", name: "Worldwide" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      availableLanguage: ["en", "fa"],
+    },
+    url: `${SITE_URL}/en/how-i-help/`,
+    inLanguage: lang,
   };
 }
 
