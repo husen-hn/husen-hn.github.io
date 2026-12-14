@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -9,10 +10,11 @@ const items = [
   { valueKey: 'metric1Val', labelKey: 'metric1Label' },
   { valueKey: 'metric2Val', labelKey: 'metric2Label' },
   { valueKey: 'metric3Val', labelKey: 'metric3Label' },
+  { valueKey: 'metric4Val', labelKey: 'metric4Label' },
 ] as const;
 ---
 
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
   {items.map(({ valueKey, labelKey }) => (
     <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
       <span class="font-headline text-headline-lg text-light-primary tabular-nums">{t(valueKey)}</span>

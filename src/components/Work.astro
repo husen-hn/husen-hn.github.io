@@ -41,14 +41,27 @@ function resolveHref(action: typeof projects[number]['action']): string {
           </div>
           <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
             <span class="font-label text-label-sm text-light-on-surface-variant">{p.tech}</span>
-            <a
-              href={href}
-              {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline whitespace-nowrap"
-            >
-              <span>{p.action.label[lang]}</span>
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
-            </a>
+            <div class="flex flex-col items-end gap-1">
+              <a
+                href={href}
+                {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline whitespace-nowrap"
+              >
+                <span>{p.action.label[lang]}</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+              {p.extraLinks?.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline whitespace-nowrap"
+                >
+                  <span>{link.label[lang]}</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              ))}
+            </div>
           </footer>
         </article>
       );

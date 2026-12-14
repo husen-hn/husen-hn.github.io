@@ -10,6 +10,7 @@ export interface Project {
   tagColor: "green" | "orange";
   tech: string;
   action: { label: Bi; type: "book" | "github" | "pub"; href?: string };
+  extraLinks?: { label: Bi; href: string }[];
 }
 
 export const projects: Project[] = [
@@ -35,28 +36,6 @@ export const projects: Project[] = [
     },
   },
   {
-    title: {
-      en: "ARMINFX — Trading & Education",
-      fa: "ARMINFX — پلتفرم آموزش و ترید",
-    },
-    meta: {
-      en: "Flutter Mobile & Web Platform",
-      fa: "اپلیکیشن موبایل و وب فلاتر",
-    },
-    desc: {
-      en: "Cross-platform Forex education and live trading hub featuring structured video courses, real-time news channels, trading signals, and a built-in Forex calculator.",
-      fa: "پلتفرم جامع آموزش فارکس شامل دوره‌های ویدیویی، کانال‌های خبری، سیگنال‌های معاملاتی و ماشین‌حساب تخصصی فارکس در موبایل و وب.",
-    },
-    tag: { en: "Mobile + Web", fa: "موبایل + وب" },
-    tagColor: "green",
-    tech: "Flutter · BLoC · REST APIs",
-    action: {
-      label: { en: "View on GitHub", fa: "مشاهده در گیت‌هاب" },
-      type: "github",
-      href: "https://github.com/husen-hn",
-    },
-  },
-  {
     title: { en: "Nyx Converter & Freemake", fa: "Nyx Converter و Freemake" },
     meta: {
       en: "Published Flutter Package + App",
@@ -72,26 +51,10 @@ export const projects: Project[] = [
     action: {
       label: { en: "Inspect Package", fa: "بررسی پکیج" },
       type: "pub",
-      href: "https://pub.dev",
+      href: "https://github.com/xaus-group/nyx_converter",
     },
-  },
-  {
-    title: {
-      en: "SilentMoon — Multilingual App",
-      fa: "SilentMoon — قالب چندزبانه",
-    },
-    meta: { en: "Clean Architecture Template", fa: "معماری تمیز و بومی‌سازی" },
-    desc: {
-      en: "Multilingual meditation app architecture built with BLoC and intl localization, designed for founders launching in both global and Persian-speaking markets.",
-      fa: "قالب اپلیکیشن مدیتیشن با پشتیبانی کامل از چندزبانه‌سازی بر پایه BLoC و intl برای ورود سریع به بازارهای مختلف.",
-    },
-    tag: { en: "EN / FA Ready", fa: "فارسی / انگلیسی" },
-    tagColor: "green",
-    tech: "Flutter · BLoC · intl",
-    action: {
-      label: { en: "View on GitHub", fa: "مشاهده در گیت‌هاب" },
-      type: "github",
-      href: "https://github.com/husen-hn",
-    },
+    extraLinks: [
+      { label: { en: "Application", fa: "برنامه" }, href: "https://freemake-app.netlify.app/" },
+    ],
   },
 ];

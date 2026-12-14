@@ -5,7 +5,7 @@ export const ui = {
   en: {
     brandName: "Hossein Hassannejad",
     navCapabilities: "How I Help",
-    navBlog: "Bilingual Blog",
+    navBlog: "Blog",
     navResume: "Resume",
     navContact: "Contact",
     headerCta: "Book Call",
@@ -13,22 +13,24 @@ export const ui = {
     railRole: "Flutter & Backend Engineer",
     availabilityBadge: "Open for Founder Projects",
     railBio:
-      "4+ years shipping production mobile, web, and POS-integrated apps. Based in Urmia — partnering remotely with founders worldwide.",
+      "5+ years shipping production mobile, web, and POS-integrated apps. Based in Urmia — partnering remotely with founders worldwide.",
     primaryCta: "Book a Discovery Call",
-    emailCta: "hosseinspell@gmail.com",
+    emailCta: "husen.hn@proton.me",
     heroEyebrow: "For Entrepreneurs, Business Owners & Idea Owners",
     heroHeadline: "From napkin sketch to App Store & POS terminal.",
     heroSub:
       "You bring the vision and business model; I architect and ship the software. I build fast, maintainable mobile apps, web platforms, and hardware-integrated systems so you can launch, validate, and scale without agency overhead.",
-    metric1Val: "4+ Years",
+    metric1Val: "5+ Years",
     metric1Label: "Shipping production Flutter & backend apps",
     metric2Val: "pub.dev",
     metric2Label: "Published open-source Flutter package author",
     metric3Val: "POS & Web",
     metric3Label: "End-to-end client, kiosk & Django APIs",
+    metric4Val: 'AI Agents',
+    metric4Label: 'LangGraph agents, RAG pipelines & prompt engineering',
     capTitle: "How I Turn Ideas into Reliable Products",
     capSubtitle:
-      "Built on Clean Architecture, BLoC state management, and battle-tested backend APIs.",
+      "Built on Clean Architecture, BLoC state management, AI agent orchestration, and battle-tested backend APIs.",
     cap1Title: "Mobile & Web MVPs",
     cap1Desc:
       "Launch on iOS, Android, and Web from one clean Flutter codebase — cutting time-to-market without sacrificing native speed.",
@@ -41,10 +43,16 @@ export const ui = {
     cap4Title: "Legacy Modernization",
     cap4Desc:
       "Rescue slow or fragile apps with multi-layer caching, standardized Dio/Freezed APIs, and scalable Clean Architecture.",
+    cap5Title: "AI Agents & LangGraph",
+    cap5Desc:
+      "Design and ship autonomous AI agents with LangGraph — multi-step reasoning, tool calling, skill and role definitions, and reliable context management across long conversations.",
+    cap6Title: "RAG & Prompt Engineering",
+    cap6Desc:
+      "Retrieval-augmented generation pipelines that ground answers in your own data, backed by carefully engineered prompts and well-scoped context windows.",
     workTitle: "Selected Shipped Work",
     workSubtitle:
       "Real systems running in retail stores, trading communities, and open-source packages.",
-    blogTitle: "Founder Notes & Bilingual Blog",
+    blogTitle: "Founder Notes & Blog",
     blogSubtitle:
       "Practical writing on product architecture, Flutter, and shipping software — in English and Persian.",
     readMore: "Read article",
@@ -115,7 +123,7 @@ export const ui = {
     resumeCopySummary: "Copy plain-text summary",
     resumeCopied: "Summary copied!",
     resumeAvailability: "Open to Remote / On-Site",
-    resumeLocation: "Urmia, Iran · 4+ Years Experience",
+    resumeLocation: "Urmia, Iran · 5+ Years Experience",
     resumeSubtitle: "Flutter Developer (Mid-level) & Backend Engineer",
     resumeFilterPrompt: "Filter experience by focus:",
     resumeFilterAll: "All Roles (5)",
@@ -130,7 +138,7 @@ export const ui = {
     resumeEduSchool: "Azad University, Iran · 2016 – 2021",
     resumeSummary: "Executive Summary",
     resumeSummaryBody:
-      "Software Engineer with 4+ years of experience building production-ready mobile, web, and hardware-integrated applications. Specialized in Flutter development with strong knowledge of Clean Architecture, BLoC, REST APIs, and performance optimization. Experienced in Python & Django backend development, POS terminals, interactive kiosks, real-time communication, and offline-first application design.",
+      "Software Engineer with 5+ years of experience building production-ready mobile, web, and hardware-integrated applications. Specialized in Flutter development with strong knowledge of Clean Architecture, BLoC, REST APIs, and performance optimization. Experienced in Python & Django backend development, POS terminals, interactive kiosks, real-time communication, and offline-first application design.",
     resumeExperience: "Experience",
     resumeProjects: "Key Projects",
     // Contact page
@@ -145,7 +153,7 @@ export const ui = {
     contactFMsg: "Project Brief",
     contactFSubmit: "Send Project Inquiry",
     contactFSuccess:
-      "Inquiry received! I’ll reply within 24 hours. You can also reach me at hosseinspell@gmail.com.",
+      "Inquiry received! I’ll reply within 24 hours. You can also reach me at husen.hn@proton.me.",
     contactPlaceholderName: "Ali Rezaei",
     contactPlaceholderEmail: "founder@company.com",
     contactPlaceholderMsg:
@@ -163,7 +171,7 @@ export const ui = {
       "Pick a 20-minute discovery slot to talk through your idea.",
     contactCallBtn: "Book a Discovery Call",
     contactFail:
-      "Submission failed — please email hosseinspell@gmail.com directly.",
+      "Submission failed — please email husen.hn@proton.me directly.",
     // Book call page
     bookDur: "20-Min Free Consultation",
     bookTitle: "Discovery Call with Hossein",
@@ -180,11 +188,11 @@ export const ui = {
     bookEmail: "Email for Calendar Invite",
     bookConfirm: "Confirm 20-Min Discovery Call",
     bookSuccess:
-      "Slot reserved! A calendar invite will arrive from hosseinspell@gmail.com.",
+      "Slot reserved! A calendar invite will arrive from husen.hn@proton.me.",
     bookNamePlaceholder: "Sara Karimi",
     bookEmailPlaceholder: "sara@startup.io",
     bookSelectError: "Please select both a day and a time slot.",
-    bookFail: "Booking failed — please email hosseinspell@gmail.com directly.",
+    bookFail: "Booking failed — please email husen.hn@proton.me directly.",
     footerLicenseLabel: "License:",
     footerLicenseCode: "Code",
     footerLicenseContent: "Content",
@@ -194,7 +202,7 @@ export const ui = {
   fa: {
     brandName: "حسین حسن‌نژاد",
     navCapabilities: "خدمات من",
-    navBlog: "وبلاگ دوزبانه",
+    navBlog: "وبلاگ",
     navResume: "رزومه",
     navContact: "تماس",
     headerCta: "رزرو جلسه",
@@ -202,22 +210,24 @@ export const ui = {
     railRole: "توسعه‌دهنده فلاتر و بک‌اند",
     availabilityBadge: "آماده همکاری در پروژه‌های جدید",
     railBio:
-      "بیش از ۴ سال تجربه ساخت اپلیکیشن‌های موبایل، وب و سیستم‌های یکپارچه با سخت‌افزار فروش (POS). همکاری ریموت با کارآفرینان و صاحبان کسب‌وکار.",
+      "بیش از ۵ سال تجربه ساخت اپلیکیشن‌های موبایل، وب و سیستم‌های یکپارچه با سخت‌افزار فروش (POS). همکاری ریموت با کارآفرینان و صاحبان کسب‌وکار.",
     primaryCta: "رزرو جلسه مشاوره رایگان",
-    emailCta: "hosseinspell@gmail.com",
+    emailCta: "husen.hn@proton.me",
     heroEyebrow: "ویژه کارآفرینان، صاحبان کسب‌وکار و ایده‌پردازان",
     heroHeadline: "از ایده خام تا محصول واقعی در موبایل، وب و پایانه‌های فروش.",
     heroSub:
       "شما ایده و مدل کسب‌وکار را می‌آورید؛ من معماری و پیاده‌سازی نرم‌افزار را بر عهده می‌گیرم. اپلیکیشن‌های سریع، پایدار و قابل توسعه می‌سازم تا بدون هزینه‌های سنگین آژانس‌ها وارد بازار شوید.",
-    metric1Val: "+۴ سال",
+    metric1Val: "+۵ سال",
     metric1Label: "تجربه ساخت و انتشار محصولات فلاتر و بک‌اند",
     metric2Val: "pub.dev",
     metric2Label: "نویسنده پکیج متن‌باز منتشرشده در فلاتر",
     metric3Val: "POS و وب",
     metric3Label: "توسعه یکپارچه کلاینت، کیوسک و سرور جنگو",
+    metric4Val: 'ایجنت‌های AI',
+    metric4Label: 'ایجنت‌های LangGraph، خطوط RAG و مهندسی پرامپت',
     capTitle: "چطور ایده شما را به محصولی قابل اتکا تبدیل می‌کنم",
     capSubtitle:
-      "بر پایه معماری تمیز (Clean Architecture)، مدیریت وضعیت BLoC و سرویس‌های پایدار بک‌اند.",
+      "بر پایه معماری تمیز (Clean Architecture)، مدیریت وضعیت BLoC، ساخت ایجنت‌های هوش مصنوعی و سرویس‌های پایدار بک‌اند.",
     cap1Title: "ساخت MVP موبایل و وب",
     cap1Desc:
       "انتشار همزمان روی iOS، اندروید و وب با یک کدبیس تمیز فلاتر — کاهش چشمگیر زمان و هزینه ورود به بازار.",
@@ -230,6 +240,12 @@ export const ui = {
     cap4Title: "بازسازی و بهینه‌سازی پروژه‌ها",
     cap4Desc:
       "افزایش سرعت اپلیکیشن‌های کند با کش چندلایه، استانداردسازی APIها و بازطراحی ساختار کد.",
+    cap5Title: "ایجنت‌های هوش مصنوعی و LangGraph",
+    cap5Desc:
+      "طراحی و پیاده‌سازی ایجنت‌های خودمختار هوش مصنوعی با LangGraph — استدلال چندمرحله‌ای، فراخوانی ابزار، تعریف نقش و مهارت، و مدیریت پایدار کانتکست در گفتگوهای طولانی.",
+    cap6Title: "RAG و مهندسی پرامپت",
+    cap6Desc:
+      "خطوط پردازش RAG که پاسخ‌ها را بر داده‌های اختصاصی شما استوار می‌کنند — همراه با پرامپت‌های دقیقاً طراحی‌شده و پنجره‌های کانتکست بهینه.",
     workTitle: "پروژه‌های منتخب",
     workSubtitle:
       "سیستم‌های واقعی در حال اجرا در فروشگاه‌ها، پلتفرم‌های آموزشی و پکیج‌های متن‌باز.",
@@ -304,7 +320,7 @@ export const ui = {
     resumeCopySummary: "کپی خلاصه رزومه",
     resumeCopied: "خلاصه کپی شد!",
     resumeAvailability: "آماده همکاری ریموت و حضوری",
-    resumeLocation: "ارومیه، ایران · بیش از ۴ سال تجربه",
+    resumeLocation: "ارومیه، ایران · بیش از ۵ سال تجربه",
     resumeSubtitle: "توسعه‌دهنده فلاتر (Mid-level) و مهندس بک‌اند",
     resumeFilterPrompt: "فیلتر سوابق بر اساس تخصص:",
     resumeFilterAll: "همه نقش‌ها (۵)",
@@ -319,7 +335,7 @@ export const ui = {
     resumeEduSchool: "دانشگاه آزاد اسلامی · ۱۳۹۵ – ۱۴۰۰",
     resumeSummary: "خلاصه حرفه‌ای",
     resumeSummaryBody:
-      "مهندس نرم‌افزار با بیش از ۴ سال تجربه در ساخت اپلیکیشن‌های موبایل، وب و سیستم‌های یکپارچه با سخت‌افزار. متخصص فلاتر با تسلط بر Clean Architecture، BLoC، ارتباط با REST API و بهینه‌سازی عملکرد. دارای تجربه عملی در توسعه بک‌اند با پایتون و جنگو، پایانه‌های فروش (POS)، کیوسک‌های تعاملی و طراحی آفلاین‌فرست.",
+      "مهندس نرم‌افزار با بیش از ۵ سال تجربه در ساخت اپلیکیشن‌های موبایل، وب و سیستم‌های یکپارچه با سخت‌افزار. متخصص فلاتر با تسلط بر Clean Architecture، BLoC، ارتباط با REST API و بهینه‌سازی عملکرد. دارای تجربه عملی در توسعه بک‌اند با پایتون و جنگو، پایانه‌های فروش (POS)، کیوسک‌های تعاملی و طراحی آفلاین‌فرست.",
     resumeExperience: "سوابق شغلی",
     resumeProjects: "پروژه‌های شاخص",
     // Contact page
@@ -334,7 +350,7 @@ export const ui = {
     contactFMsg: "توضیحات پروژه",
     contactFSubmit: "ارسال پیام",
     contactFSuccess:
-      "پیام شما ثبت شد! ظرف ۲۴ ساعت پاسخگو خواهم بود. همچنین می‌توانید به hosseinspell@gmail.com ایمیل بزنید.",
+      "پیام شما ثبت شد! ظرف ۲۴ ساعت پاسخگو خواهم بود. همچنین می‌توانید به husen.hn@proton.me ایمیل بزنید.",
     contactPlaceholderName: "علی رضایی",
     contactPlaceholderEmail: "founder@company.com",
     contactPlaceholderMsg:
@@ -352,7 +368,7 @@ export const ui = {
       "یک زمان ۲۰ دقیقه‌ای برای بررسی ایده یا پروژه خود انتخاب کنید.",
     contactCallBtn: "رزرو جلسه مشاوره",
     contactFail:
-      "ارسال پیام ناموفق بود — لطفاً مستقیماً به hosseinspell@gmail.com ایمیل بزنید.",
+      "ارسال پیام ناموفق بود — لطفاً مستقیماً به husen.hn@proton.me ایمیل بزنید.",
     // Book call page
     bookDur: "مشاوره رایگان ۲۰ دقیقه‌ای",
     bookTitle: "جلسه آشنایی با حسین حسن‌نژاد",
@@ -369,12 +385,12 @@ export const ui = {
     bookEmail: "ایمیل جهت ارسال دعوت‌نامه",
     bookConfirm: "تایید رزرو جلسه ۲۰ دقیقه‌ای",
     bookSuccess:
-      "زمان جلسه ثبت شد! دعوت‌نامه تقویم از hosseinspell@gmail.com ارسال می‌شود.",
+      "زمان جلسه ثبت شد! دعوت‌نامه تقویم از husen.hn@proton.me ارسال می‌شود.",
     bookNamePlaceholder: "سارا کریمی",
     bookEmailPlaceholder: "sara@startup.io",
     bookSelectError: "لطفاً یک روز و یک ساعت انتخاب کنید.",
     bookFail:
-      "رزرو ناموفق بود — لطفاً مستقیماً به hosseinspell@gmail.com ایمیل بزنید.",
+      "رزرو ناموفق بود — لطفاً مستقیماً به husen.hn@proton.me ایمیل بزنید.",
     footerLicenseLabel: "مجوز:",
     footerLicenseCode: "کد",
     footerLicenseContent: "محتوا",
