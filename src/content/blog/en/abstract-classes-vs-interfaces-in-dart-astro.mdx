@@ -1,0 +1,578 @@
+---
+category: Programming
+description: Understand Dart's implicit interfaces, abstract classes,
+  class modifiers, and the difference between extending and implementing
+  a class.
+lang: en
+pubDate: 2025-02-28
+readTime: 8
+title: "Abstract Classes vs Interfaces in Dart: Understanding abstract,
+  interface, and implements"
+---
+
+## 1. Why the Difference Matters
+
+When designing a Dart or Flutter application, you often need to define
+shared behavior or describe what different classes must be able to do.
+
+For example, several payment providers may expose the same `pay()`
+method, even though each provider processes payments differently. In
+another situation, several related classes may share fields and reusable
+method implementations.
+
+Dart supports both approaches through its class system. However,
+**abstract classes, interfaces, `extends`, and `implements` are related
+concepts with different responsibilities.**
+
+One important detail: Dart does not have a separate interface
+declaration keyword like some other object-oriented languages. Instead,
+every Dart class implicitly defines an interface. Dart 3 introduced
+class modifiers, including `interface`, to give developers more control
+over how classes can be extended or implemented.
+
+In this article, we'll look at these features and when to use each one.
+
+> The examples use Dart 3 or later.
+
+## 2. Every Dart Class Defines an Implicit Interface
+
+In Dart, every class implicitly defines an interface consisting of its
+instance members. This means you can use an ordinary class as a contract
+with the `implements` keyword.
+
+Consider a simple logger:
+
+``` dart
+class Logger {
+  void log(String message) {
+    print('LOG: $message');
+  }
+}
+```
+
+Although `Logger` is a regular class, another class can implement its
+interface:
+
+``` dart
+class ConsoleLogger implements Logger {
+  @override
+  void log(String message) {
+    print('Console: $message');
+  }
+}
+```
+
+The important point is that `ConsoleLogger` does not inherit the
+implementation of `log()` from `Logger`. When a class uses `implements`,
+it must provide its own implementation of the required instance members.
+
+You can use both objects through the same type:
+
+``` dart
+void writeLog(Logger logger) {
+  logger.log('Application started');
+}
+
+void main() {
+  writeLog(Logger());
+  writeLog(ConsoleLogger());
+}
+```
+
+This is polymorphism: different objects can be used through a common
+type.
+
+A few details are worth remembering:
+
+-   Every Dart class defines an implicit interface.
+-   A class can implement multiple interfaces.
+-   `implements` does not inherit method implementations.
+-   Constructors are not part of a class's implicit interface.
+
+## 3. What Is an Abstract Class?
+
+An abstract class is a class that cannot be instantiated directly. It is
+commonly used as a base for related classes.
+
+An abstract class can contain both abstract members (members without an
+implementation) and concrete members (members with an implementation).
+
+``` dart
+abstract class Animal {
+  final String name;
+
+  Animal(this.name);
+
+  void makeSound();
+
+  void sleep() {
+    print('$name is sleeping.');
+  }
+}
+```
+
+Here, `makeSound()` is abstract, while `sleep()` has a shared
+implementation.
+
+Other classes can extend `Animal` and provide their own implementation
+of `makeSound()`:
+
+``` dart
+class Dog extends Animal {
+  Dog(super.name);
+
+  @override
+  void makeSound() {
+    print('$name says Woof!');
+  }
+}
+
+class Cat extends Animal {
+  Cat(super.name);
+
+  @override
+  void makeSound() {
+    print('$name says Meow!');
+  }
+}
+```
+
+Now both classes can reuse the inherited `sleep()` method:
+
+``` dart
+void main() {
+  final dog = Dog('Buddy');
+  final cat = Cat('Milo');
+
+  dog.makeSound();
+  dog.sleep();
+
+  cat.makeSound();
+  cat.sleep();
+}
+```
+
+Output:
+
+``` text
+Buddy says Woof!
+Buddy is sleeping.
+Milo says Meow!
+Milo is sleeping.
+```
+
+This is the main benefit of an abstract base class: it lets related
+classes share state and behavior while requiring subclasses to provide
+specific implementations.
+
+**Use an abstract class when:**
+
+-   Related classes share common state or behavior.
+-   You want subclasses to inherit existing implementations.
+-   You need a common base type with constructors or fields.
+-   Some operations should be implemented by subclasses.
+
+Dart supports single class inheritance: a class can extend only one
+superclass.
+
+## 4. What Is an `abstract interface class`?
+
+Dart 3 introduced class modifiers that let you control how a class can
+be used outside the library where it is declared.
+
+One useful combination is `abstract interface class`:
+
+``` dart
+abstract interface class PaymentMethod {
+  void pay(double amount);
+}
+```
+
+This declaration combines two rules:
+
+-   `abstract` means the class cannot be instantiated directly.
+-   `interface` means code outside the declaring library can implement
+    the class, but cannot extend or mix it in.
+
+A payment provider can implement this contract:
+
+``` dart
+class CreditCardPayment implements PaymentMethod {
+  @override
+  void pay(double amount) {
+    print('Paid $amount using credit card.');
+  }
+}
+
+class PayPalPayment implements PaymentMethod {
+  @override
+  void pay(double amount) {
+    print('Paid $amount using PayPal.');
+  }
+}
+```
+
+Both implementations can be passed to a function that accepts
+`PaymentMethod`:
+
+``` dart
+void processPayment(PaymentMethod method, double amount) {
+  method.pay(amount);
+}
+
+void main() {
+  processPayment(CreditCardPayment(), 100);
+  processPayment(PayPalPayment(), 200);
+}
+```
+
+### Does an abstract interface class contain only abstract methods?
+
+No. An `abstract interface class` can also contain concrete methods and
+fields.
+
+``` dart
+abstract interface class Repository {
+  void save(String data);
+
+  void printStatus() {
+    print('Repository is ready.');
+  }
+}
+```
+
+A class that implements `Repository` must provide its own implementation
+of both `save()` and `printStatus()`. It does not inherit the existing
+`printStatus()` body because it uses `implements`, not `extends`.
+
+This distinction is essential: **an interface describes the members an
+implementing class must provide; it does not automatically provide
+reusable behavior.**
+
+## 5. What Is an `interface class`?
+
+An `interface class` is not necessarily abstract. If it is declared
+without `abstract`, it can be instantiated.
+
+``` dart
+interface class NotificationService {
+  void send(String message) {
+    print('Sending notification: $message');
+  }
+}
+```
+
+You can create an instance normally:
+
+``` dart
+void main() {
+  final service = NotificationService();
+  service.send('Hello!');
+}
+```
+
+Outside the library where `NotificationService` is declared, another
+class cannot extend it, but it can implement it:
+
+``` dart
+class EmailNotification implements NotificationService {
+  @override
+  void send(String message) {
+    print('Sending email: $message');
+  }
+}
+```
+
+The implementing class must provide its own `send()` implementation.
+
+An `interface class` is still a regular class in other respects. It can
+contain fields, constructors, concrete methods, and---if it is also
+abstract---abstract members.
+
+For example:
+
+``` dart
+interface class User {
+  final String name;
+
+  User(this.name);
+
+  void introduce() {
+    print('My name is $name.');
+  }
+}
+```
+
+Because this class is not abstract, it can be instantiated:
+
+``` dart
+final user = User('Alex');
+user.introduce();
+```
+
+## 6. `extends` vs `implements`
+
+The difference between `extends` and `implements` is one of the most
+important parts of Dart's object-oriented model.
+
+### `extends`: inherit behavior
+
+Use `extends` when you want a subclass to inherit the accessible members
+and implementations of a superclass.
+
+``` dart
+class Vehicle {
+  void start() {
+    print('Vehicle started.');
+  }
+}
+
+class Car extends Vehicle {
+  void drive() {
+    print('Car is driving.');
+  }
+}
+
+void main() {
+  final car = Car();
+
+  car.start(); // Inherited from Vehicle
+  car.drive();
+}
+```
+
+`Car` inherits the implementation of `start()` from `Vehicle`. It can
+use that method directly or override it.
+
+### `implements`: provide the behavior yourself
+
+Use `implements` when a class should satisfy another class's interface
+without inheriting its implementation.
+
+``` dart
+class Vehicle {
+  void start() {
+    print('Vehicle started.');
+  }
+
+  void stop() {
+    print('Vehicle stopped.');
+  }
+}
+
+class Bicycle implements Vehicle {
+  @override
+  void start() {
+    print('Bicycle started.');
+  }
+
+  @override
+  void stop() {
+    print('Bicycle stopped.');
+  }
+}
+```
+
+Even though `Vehicle` already provides implementations for both methods,
+`Bicycle` must implement them because it uses `implements`.
+
+  Feature                                 `extends`                       `implements`
+  --------------------------------------- ------------------------------- --------------------------
+  Relationship                            Inheritance                     Interface implementation
+  Reuses superclass implementations       Yes                             No
+  Must implement concrete members again   No, unless overriding           Yes
+  Can use multiple types                  One superclass                  Multiple interfaces
+  Main purpose                            Reuse and specialize behavior   Satisfy a contract
+
+## 7. Can a Class Implement Multiple Interfaces?
+
+Yes. A Dart class can implement more than one interface.
+
+``` dart
+abstract interface class Printable {
+  void printDocument();
+}
+
+abstract interface class Scannable {
+  void scanDocument();
+}
+
+class MultiFunctionPrinter implements Printable, Scannable {
+  @override
+  void printDocument() {
+    print('Printing document...');
+  }
+
+  @override
+  void scanDocument() {
+    print('Scanning document...');
+  }
+}
+```
+
+`MultiFunctionPrinter` must implement the members required by both
+interfaces.
+
+This is useful when a class supports several independent capabilities.
+For example, a device might be printable and scannable without requiring
+those capabilities to come from one shared superclass.
+
+## 8. Comparing the Three Class Declarations
+
+The following table summarizes the main differences:
+
+  -------------------------------------------------------------------------------------
+  Feature           `abstract class`   `interface class`   `abstract interface class`
+  ----------------- ------------------ ------------------- ----------------------------
+  Can be            No                 Yes, if concrete    No
+  instantiated                                             
+
+  Can be extended   Yes                No                  No
+  outside its                                              
+  library                                                  
+
+  Can be            Yes                Yes                 Yes
+  implemented                                              
+  outside its                                              
+  library                                                  
+
+  Can contain       Yes                Yes                 Yes
+  concrete methods                                         
+
+  Can contain       Yes                Only if also        Yes
+  abstract members                     abstract            
+
+  Can contain       Yes                Yes                 Yes
+  fields and                                               
+  constructors                                             
+
+  Typical purpose   Shared base        Restrict external   Define an implementable
+                    implementation     inheritance         contract
+  -------------------------------------------------------------------------------------
+
+**Important:** The restrictions introduced by `interface` apply across
+library boundaries. Within the library that declares the class, the
+library's own code can use it in ways that external libraries cannot.
+
+## 9. Which One Should You Use?
+
+There is no single best choice for every situation. Choose based on
+whether you need shared implementation or a contract.
+
+### Use `abstract class` for shared behavior
+
+If several related classes share state and reusable methods, an abstract
+base class is often appropriate.
+
+For example, different user types might share a name and a method for
+displaying it, while implementing their own login behavior.
+
+### Use `abstract interface class` for contracts
+
+A repository abstraction is a common example:
+
+``` dart
+abstract interface class UserRepository {
+  Future<void> saveUser(String name);
+  Future<String?> getUser();
+}
+```
+
+Different implementations can use different storage mechanisms:
+
+``` dart
+class LocalUserRepository implements UserRepository {
+  @override
+  Future<void> saveUser(String name) async {
+    print('Saving $name locally.');
+  }
+
+  @override
+  Future<String?> getUser() async {
+    return 'Local User';
+  }
+}
+
+class RemoteUserRepository implements UserRepository {
+  @override
+  Future<void> saveUser(String name) async {
+    print('Saving $name remotely.');
+  }
+
+  @override
+  Future<String?> getUser() async {
+    return 'Remote User';
+  }
+}
+```
+
+This design is useful for dependency injection, testing, and separating
+business logic from infrastructure. Your application can depend on
+`UserRepository` rather than a specific storage implementation.
+
+### Use `interface class` to restrict external inheritance
+
+Sometimes you want to expose a concrete class that developers can
+instantiate or implement, but you do not want other libraries to extend
+it.
+
+An `interface class` communicates that intention through the type
+system.
+
+## 10. Common Misunderstandings
+
+Before choosing a design, keep these common mistakes in mind:
+
+-   **Dart has a separate `interface` declaration keyword.** It does
+    not. Every class implicitly defines an interface; `interface` is a
+    class modifier.
+-   **`implements` inherits method bodies.** It does not. Implementing
+    classes provide their own implementations of required instance
+    members.
+-   **An `abstract interface class` can contain only abstract methods.**
+    It can also contain concrete methods and fields.
+-   **An `interface class` is always abstract.** It is not. A concrete
+    `interface class` can be instantiated.
+-   **Interface restrictions apply inside and outside the declaring
+    library in exactly the same way.** The restrictions on extending and
+    implementing an `interface` class are intended to control use across
+    library boundaries.
+
+## Conclusion
+
+Dart's class system supports both inheritance and interface-based
+design, but each feature has a different purpose.
+
+The key points to remember are:
+
+-   Every Dart class implicitly defines an interface.
+-   `abstract class` is useful for sharing state and behavior through
+    inheritance.
+-   `implements` requires a class to provide its own implementation of
+    the required interface members.
+-   `interface class` allows external implementation while preventing
+    external extension.
+-   `abstract interface class` combines the interface restriction with
+    the inability to instantiate the class.
+
+Understanding these differences helps you design clearer abstractions
+and more maintainable Dart and Flutter applications.
+
+## Key Takeaways
+
+-   Every Dart class implicitly defines an interface; there is no
+    separate interface declaration keyword.
+-   Use `extends` to inherit behavior and `implements` to satisfy a
+    contract with your own implementation.
+-   Use `abstract class` for shared base behavior and
+    `abstract interface class` for contracts that should be implemented
+    independently.
+-   Dart's `interface` modifier controls whether external libraries can
+    extend or implement a class.
+
+## References
+
+-   [Dart: Class modifiers](https://dart.dev/language/class-modifiers)
+-   [Dart: Classes](https://dart.dev/language/classes)
+-   [Dart: Class modifier
+    reference](https://dart.dev/language/modifier-reference)

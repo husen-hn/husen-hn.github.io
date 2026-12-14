@@ -1,0 +1,313 @@
+---
+lang: fa
+title: "آشنایی با برنامه‌نویسی تابعی در جاوااسکریپت"
+description: "مفهوم برنامه‌نویسی تابعی، تفاوت اعلامی و امری، توابع خالص، تغییرناپذیری، Higher-Order Functions و تکنیک‌هایی مثل Currying و Composition."
+pubDate: 2023-03-29
+readTime: 10
+category: "برنامه‌نویسی"
+---
+
+import KeyTakeaways from '../../../components/blog/KeyTakeaways.astro';
+
+## ۱. جاوااسکریپت یک زبان چندپارادایمی است
+
+جاوااسکریپت زبانی **چندپارادایمی** (multi-paradigm) است؛ یعنی می‌توان آن را بر اساس پارادایم‌های مختلف برنامه‌نویسی نوشت. پارادایم برنامه‌نویسی در واقع مجموعه‌ای از قوانین و سبک‌هایی است که هنگام نوشتن کد از آن‌ها پیروی می‌کنیم.
+
+برنامه‌نویسی تابعی (Functional Programming یا FP) چیز جدیدی نیست و قدمتی به اندازه خود برنامه‌نویسی دارد. امروزه این پارادایم دوباره محبوب شده و تقریباً تمام زبان‌های مدرن — از جمله جاوا، پایتون و جاوااسکریپت — از مفاهیم آن پشتیبانی می‌کنند.
+
+## ۲. برنامه‌نویسی اعلامی در مقابل امری
+
+برنامه‌نویسی تابعی زیرمجموعه‌ای از **برنامه‌نویسی اعلامی** (Declarative) است.
+
+### برنامه‌نویسی اعلامی
+
+در سبک اعلامی ما فقط می‌گوییم **چه چیزی** می‌خواهیم، نه اینکه **چگونه** انجام شود.
+
+مثال‌های کلاسیک:
+
+```sql
+SELECT * FROM customers
+```
+
+```html
+<div></div>
+```
+
+در این مثال‌ها ما نحوه پیاده‌سازی `SELECT` یا رندر کردن `div` را مشخص نمی‌کنیم. فقط نتیجه مورد نظر را توصیف می‌کنیم.
+
+### برنامه‌نویسی امری
+
+در سبک امری دقیقاً قدم‌به‌قدم به کامپیوتر می‌گوییم **چگونه** کار را انجام دهد:
+
+```javascript
+let increment = 0
+for (let i = 0; i < arr.length; i++) {
+  increment += arr[i]
+}
+```
+
+اینجا دقیقاً مشخص کرده‌ایم که باید روی آرایه حلقه بزند و هر عنصر را جمع کند.
+
+### مقایسه با مثال روزمره
+
+- **اعلامی**: «برایم یک فنجان چای درست کن.» (فقط نتیجه مهم است)
+- **امری**: «برو آشپزخانه → اگر کتری آب دارد روشن کن → اگر ندارد پر کن و روشن کن → صبر کن تا بجوشد → چای بریز و …»
+
+جاوااسکریپت به هر دو سبک اجازه می‌دهد نوشته شود و به همین دلیل یک زبان چندپارادایمی محسوب می‌شود.
+
+## ۳. اصول برنامه‌نویسی تابعی
+
+برنامه‌نویسی تابعی دو قانون اصلی دارد:
+
+1. طراحی نرم‌افزار با استفاده از **توابع خالص** (Pure Functions)
+2. اجتناب از **تغییرپذیری** (Mutability) و **عوارض جانبی** (Side Effects)
+
+چون برنامه‌نویسی تابعی اعلامی است، معمولاً کد نهایی کوتاه‌تر و خواناتر می‌شود. بسیاری از کارها با توابع داخلی جاوااسکریپت قابل انجام هستند و نیازی به نوشتن منطق سطح پایین نیست.
+
+## ۴. توابع خالص (Pure Functions)
+
+یک تابع خالص دو ویژگی مهم دارد:
+
+- هیچ **عوارض جانبی** (Side Effect) ندارد.
+- با ورودی یکسان، همیشه خروجی یکسان تولید می‌کند (Referential Transparency).
+
+عوارض جانبی زمانی رخ می‌دهد که تابع با state قابل‌تغییر تعامل کند (بخواند یا بنویسد). برای خالص بودن، تمام وابستگی‌ها باید از طریق آرگومان‌ها وارد شوند.
+
+```javascript
+const person = {
+  name: 'Kyle',
+  friends: ['John', 'Sally']
+}
+
+function addFriend(p, name) {
+  return {
+    ...p,
+    friends: [...p.friends, name]
+  }
+}
+
+console.log(addFriend(person, 'Joey'))
+// { name: 'Kyle', friends: ['John', 'Sally', 'Joey'] }
+
+console.log(person)
+// { name: 'Kyle', friends: ['John', 'Sally'] }  ← آبجکت اصلی تغییر نکرده
+```
+
+اگر به‌جای ایجاد کپی، مستقیماً روی `p.friends.push(name)` کار می‌کردیم، تابع دیگر خالص نبود؛ چون state خارجی را تغییر می‌داد.
+
+نکته مهم: توابعی که از `Math.random()`، تاریخ فعلی یا متغیرهای سراسری استفاده می‌کنند، خالص نیستند؛ چون خروجی‌شان قابل پیش‌بینی نیست.
+
+## ۵. تغییرناپذیری (Immutability)
+
+در برنامه‌نویسی تابعی اصل این است: **هیچ‌چیز را تغییر نده**.
+
+اگر نیاز به تغییر داده دارید، یک **کپی** بسازید و روی کپی کار کنید.
+
+در جاوااسکریپت، مقادیر اولیه مثل `string`، `number` و `boolean` با `const` غیرقابل‌تغییر هستند. اما `Object` و `Array` حتی با `const` هم mutable باقی می‌مانند؛ `const` فقط از reassignment جلوگیری می‌کند.
+
+### روش‌های رایج برای حفظ تغییرناپذیری
+
+**۱. Spread Operator (متداول‌ترین روش):**
+
+```javascript
+const updated = {
+  ...person,
+  friends: [...person.friends, 'Joey']
+}
+```
+
+**۲. `structuredClone` (برای کپی عمیق):**
+
+```javascript
+const p = structuredClone(person)
+p.friends.push('Joey')
+
+console.log(person) // بدون تغییر باقی می‌ماند
+```
+
+**۳. `Object.freeze` (برای جلوگیری از تغییر):**
+
+```javascript
+function deepFreeze(obj) {
+  Object.keys(obj).forEach((key) => {
+    if (obj[key] && typeof obj[key] === 'object') {
+      deepFreeze(obj[key])
+    }
+  })
+  return Object.freeze(obj)
+}
+
+const frozenPerson = deepFreeze({
+  name: 'Kyle',
+  friends: ['John', 'Sally'],
+  address: { street: '1234' }
+})
+
+// هرگونه تلاش برای تغییر با خطا مواجه می‌شود
+```
+
+## ۶. Higher-Order Functions
+
+توابعی که می‌توانند:
+
+- به عنوان آرگومان به تابع دیگری پاس داده شوند، یا
+- از تابع دیگری بازگردانده شوند
+
+**Higher-Order Function** نامیده می‌شوند.
+
+در جاوااسکریپت همه توابع First-Class هستند؛ بنابراین ساخت Higher-Order Function بسیار ساده است.
+
+توابع معروفی مثل `.map()`، `.filter()` و `.reduce()` همگی Higher-Order هستند. در برنامه‌نویسی تابعی معمولاً به‌جای حلقه‌های `for` از این متدها استفاده می‌شود؛ چون آن‌ها بدون تغییر آرایه اصلی، نسخه جدیدی برمی‌گردانند.
+
+### مثال: ساخت یک `groupBy` ساده
+
+```javascript
+const people = [
+  { name: 'Kyle', friends: ['John', 'Sally'] },
+  { name: 'Joey', friends: ['Kyle'] },
+  { name: 'Sally', friends: ['John', 'Kyle'] }
+]
+
+function groupBy(array, keyFn) {
+  return array.reduce((grouping, element) => {
+    const key = keyFn(element)
+    if (!grouping[key]) {
+      grouping[key] = []
+    }
+    grouping[key].push(element)
+    return grouping
+  }, {})
+}
+
+const result = groupBy(people, (person) => person.name)
+console.log(result)
+/*
+{
+  Kyle: [{ name: "Kyle", friends: […] }],
+  Joey: [{ name: "Joey", friends: […] }],
+  Sally: [{ name: "Sally", friends: […] }]
+}
+*/
+```
+
+## ۷. شفافیت ارجاعی (Referential Transparency)
+
+وقتی از تغییر state اجتناب می‌کنید، کد شما **Referentially Transparent** می‌شود. یعنی می‌توانید فراخوانی یک تابع را مستقیماً با مقدار بازگشتی آن جایگزین کنید، بدون اینکه نتیجه برنامه تغییر کند.
+
+```javascript
+const greetAuthor = () => 'Hi Kealan'
+```
+
+این ویژگی باعث می‌شود جریان کد قابل پیش‌بینی‌تر و تست‌پذیرتر شود؛ چون خروجی تابع فقط به ورودی‌هایش وابسته است، نه به state خارجی.
+
+## ۸. ترکیب توابع (Function Composition)
+
+ترکیب توابع یعنی استفاده از خروجی یک تابع به‌عنوان ورودی تابع دیگر. این کار به ما اجازه می‌دهد توابع کوچک و قابل‌استفاده مجدد بسازیم و آن‌ها را مثل بلوک‌های لگو کنار هم قرار دهیم.
+
+```javascript
+const array = [1, 2, 3, 4, 5]
+
+const double = (x) => x * 2
+const addOne = (x) => x + 1
+
+const doubleAndAddOne = (x) => addOne(double(x))
+
+console.log(array.map(doubleAndAddOne)) // [3, 5, 7, 9, 11]
+```
+
+با کمک `lodash/fp` می‌توان این کار را تمیزتر نوشت:
+
+```javascript
+import { flow } from 'lodash/fp'
+
+const doubleAndAddOne = flow(double, addOne)
+console.log(array.map(doubleAndAddOne)) // [3, 5, 7, 9, 11]
+```
+
+## ۹. بازگشت (Recursion)
+
+بازگشت یعنی تابع خودش را صدا بزند. در برنامه‌نویسی تابعی، بازگشت جایگزین حلقه‌های سنتی می‌شود.
+
+```javascript
+function recurse(start, end) {
+  if (start === end) {
+    console.log(end)
+    return
+  }
+
+  console.log(start)
+  return recurse(start + 1, end)
+}
+
+recurse(1, 10)
+// 1 2 3 4 5 6 7 8 9 10
+```
+
+## ۱۰. Currying
+
+Currying تبدیل یک تابع با چند آرگومان به دنباله‌ای از توابع تک‌آرگومانی است:
+
+`f(a, b, c)` → `f(a)(b)(c)`
+
+```javascript
+function sum(a) {
+  return (b) => a + b
+}
+
+console.log(sum(1)(2)) // 3
+```
+
+مزیت اصلی Currying در استفاده مجدد است:
+
+```javascript
+function curryAdd(firstNum) {
+  return function (secondNum) {
+    return firstNum + secondNum
+  }
+}
+
+const add10 = curryAdd(10)
+console.log(add10(2)) // 12
+
+const add20 = curryAdd(20)
+console.log(add20(2)) // 22
+```
+
+### ترکیب Currying + Composition با lodash
+
+```javascript
+import { compose, groupBy, sortBy } from 'lodash/fp'
+
+const array = [
+  { name: 'Kyle' },
+  { name: 'Sally' },
+  { name: 'Joey' }
+]
+
+const composed = compose(
+  groupBy((el) => el.name.length),
+  sortBy((el) => el.name)
+)
+
+console.log(composed(array))
+// { 4: [{ name: 'Joey' }, { name: 'Kyle' }], 5: [{ name: 'Sally' }] }
+```
+
+## ۱۱. جمع‌بندی
+
+برنامه‌نویسی تابعی لزوماً بهترین روش برای همه مسائل نیست. انتخاب پارادایم به ماهیت مشکل بستگی دارد.
+
+- برای مسائل ریاضی‌گونه و پردازش داده، سبک تابعی معمولاً مناسب‌تر است.
+- برای مدل‌سازی دامنه پیچیده با state زیاد، گاهی رویکرد شی‌گرا یا ترکیبی بهتر جواب می‌دهد.
+
+مهم این است که مفاهیم اصلی (توابع خالص، تغییرناپذیری، ترکیب توابع) را درک کنید تا بتوانید در جاهای مناسب از آن‌ها استفاده کنید.
+
+<KeyTakeaways title="نکات کلیدی">
+  - برنامه‌نویسی تابعی زیرمجموعه سبک اعلامی است، نه امری.
+  - تابع خالص: بدون عوارض جانبی + خروجی یکسان برای ورودی یکسان.
+  - اصل تغییرناپذیری: داده را تغییر نده، کپی بساز.
+  - Higher-Order Functions قدرت اصلی FP در جاوااسکریپت هستند.
+  - تکنیک‌هایی مثل Composition، Currying و Recursion ابزارهای قدرتمند این پارادایم‌اند.
+  - انتخاب بین FP و سایر پارادایم‌ها به مسئله بستگی دارد، نه تعصب.
+</KeyTakeaways>
+```

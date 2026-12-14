@@ -1,0 +1,239 @@
+---
+lang: fa
+title: "درک Prototype در جاوا اسکریپت: وراثت بدون کلاس"
+description: "چگونه زنجیره Prototype در جاوااسکریپت کار می‌کند، تفاوت آن با وراثت کلاسی و ساخت سلسله‌مراتب شیء با توابع سازنده."
+pubDate: 2023-03-05
+readTime: 8
+category: "برنامه‌نویسی"
+---
+
+import KeyTakeaways from '../../../components/blog/KeyTakeaways.astro';
+
+## ۱. جاوااسکریپت زبانی مبتنی بر Prototype است
+
+جاوااسکریپت یک زبان بر پایه **Prototype** است. یعنی ویژگی‌ها و متدهای آبجکت‌ها از طریق آبجکت‌های تعمیم‌یافته‌ای که قابلیت کلون‌سازی و گسترش دارند، به اشتراک گذاشته می‌شوند.
+
+این مکانیزم با نام **وراثت Prototype** شناخته می‌شود و با وراثت کلاسی تفاوت اساسی دارد. در میان زبان‌های برنامه‌نویسی شی‌گرای محبوب، جاوااسکریپت از این نظر منحصربه‌فرد است؛ زبان‌هایی مثل PHP، پایتون و جاوا مبتنی بر کلاس هستند.
+
+## ۲. هر آبجکت یک `[[Prototype]]` دارد
+
+هر آبجکت در جاوااسکریپت یک ویژگی داخلی به نام `[[Prototype]]` دارد. ساده‌ترین راه برای ساخت یک آبجکت خالی این است:
+
+```javascript
+let x = {}
+```
+
+راه دیگر استفاده از سازنده `Object` است:
+
+```javascript
+let x = new Object()
+```
+
+برای دیدن `[[Prototype]]` از متد `Object.getPrototypeOf()` استفاده می‌کنیم:
+
+```javascript
+Object.getPrototypeOf(x)
+```
+
+خروجی چیزی شبیه این است:
+
+```javascript
+{constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, …}
+```
+
+روش قدیمی‌تر (و کمتر توصیه‌شده) استفاده از `x.__proto__` است.
+
+تقریباً همه آبجکت‌هایی که می‌سازیم — از جمله آبجکت‌های داخلی مثل `Date` و `Array` — دارای `[[Prototype]]` هستند.
+
+## ۳. وراثت Prototype چگونه کار می‌کند؟
+
+وقتی به یک ویژگی یا متد آبجکت دسترسی پیدا می‌کنیم، جاوااسکریپت ابتدا خود آبجکت را جستجو می‌کند. اگر پیدا نشد، به `[[Prototype]]` آن مراجعه می‌کند. اگر باز هم پیدا نشد، زنجیره را ادامه می‌دهد تا به انتهای زنجیره برسد.
+
+در انتهای زنجیره همیشه `Object.prototype` قرار دارد. همه آبجکت‌ها در نهایت ویژگی‌ها و متدهای `Object` را به ارث می‌برند.
+
+در مثال بالا، `x` یک آبجکت خالی است که از `Object` ارث می‌برد. بنابراین می‌تواند از متدهایی مثل `toString()` استفاده کند:
+
+```javascript
+x.toString() // "[object Object]"
+```
+
+زنجیره در این حالت فقط یک سطح دارد:  
+`x` → `Object.prototype` → `null`
+
+```javascript
+x.__proto__.__proto__ // null
+```
+
+### مثال آرایه
+
+آرایه‌ها متدهای داخلی زیادی مثل `pop()` و `push()` دارند. دلیل این دسترسی این است که هر آرایه جدید به `Array.prototype` متصل می‌شود:
+
+```javascript
+let y = [] // معادل: let y = new Array()
+y.__proto__ // {constructor: ƒ, concat: ƒ, pop: ƒ, push: ƒ, …}
+```
+
+زنجیره این‌بار طولانی‌تر است:
+
+`y` → `Array.prototype` → `Object.prototype` → `null`
+
+می‌توانیم این رابطه را تأیید کنیم:
+
+```javascript
+y.__proto__ === Array.prototype // true
+y.__proto__.__proto__ === Object.prototype // true
+
+Array.prototype.isPrototypeOf(y) // true
+Object.prototype.isPrototypeOf(Array.prototype) // true
+
+y instanceof Array // true
+```
+
+## ۴. توابع سازنده (Constructor Functions)
+
+توابع سازنده برای ساخت آبجکت‌های جدید استفاده می‌شوند. با عملگر `new` می‌توان از روی یک تابع سازنده، نمونه جدید ساخت. جاوااسکریپت خودش سازنده‌هایی مثل `Date` و `Array` دارد، اما ما هم می‌توانیم سازنده‌های سفارشی بنویسیم.
+
+فرض کنید می‌خواهیم یک بازی متنی ساده بسازیم. هر شخصیت ویژگی‌های مشترکی مثل `name` و `level` دارد، اما کلاس‌های مختلف (جنگجو، شفا‌دهنده و …) توانایی‌های متفاوتی دارند. اینجا توابع سازنده و وراثت Prototype بسیار مفیدند.
+
+طبق قرارداد، نام تابع سازنده را با حرف بزرگ شروع می‌کنیم:
+
+```javascript
+function Hero(name, level) {
+  this.name = name
+  this.level = level
+}
+```
+
+کلمه کلیدی `this` به نمونه‌ای که تازه ساخته می‌شود اشاره دارد.
+
+```javascript
+const hero1 = new Hero('Bjorn', 1)
+// Hero { name: "Bjorn", level: 1 }
+```
+
+اگر `[[Prototype]]` این نمونه را بررسی کنیم، می‌بینیم که به سازنده `Hero` اشاره می‌کند:
+
+```javascript
+Object.getPrototypeOf(hero1)
+// { constructor: ƒ Hero(name, level) }
+```
+
+حالا یک متد به `prototype` اضافه می‌کنیم:
+
+```javascript
+Hero.prototype.greet = function () {
+  return `${this.name} says hello.`
+}
+
+hero1.greet() // "Bjorn says hello."
+```
+
+### ساخت زیرکلاس با `call` و `Object.setPrototypeOf`
+
+می‌توانیم ویژگی‌های یک سازنده را با `call` به سازنده دیگر منتقل کنیم:
+
+```javascript
+function Warrior(name, level, weapon) {
+  Hero.call(this, name, level)
+  this.weapon = weapon
+}
+
+function Healer(name, level, spell) {
+  Hero.call(this, name, level)
+  this.spell = spell
+}
+```
+
+حالا متدهای اختصاصی را اضافه می‌کنیم:
+
+```javascript
+Warrior.prototype.attack = function () {
+  return `${this.name} attacks with the ${this.weapon}.`
+}
+
+Healer.prototype.heal = function () {
+  return `${this.name} casts ${this.spell}.`
+}
+```
+
+نمونه‌سازی:
+
+```javascript
+const hero1 = new Warrior('Bjorn', 1, 'axe')
+// Warrior { name: "Bjorn", level: 1, weapon: "axe" }
+
+const hero2 = new Healer('Kanin', 1, 'cure')
+// Healer { name: "Kanin", level: 1, spell: "cure" }
+```
+
+در این مرحله `hero1.attack()` کار می‌کند، اما `hero1.greet()` خطا می‌دهد؛ چون زنجیره Prototype هنوز به `Hero.prototype` وصل نشده است.
+
+برای وصل کردن زنجیره از `Object.setPrototypeOf` استفاده می‌کنیم:
+
+```javascript
+Object.setPrototypeOf(Warrior.prototype, Hero.prototype)
+Object.setPrototypeOf(Healer.prototype, Hero.prototype)
+```
+
+حالا همه چیز درست کار می‌کند:
+
+```javascript
+hero1.greet() // "Bjorn says hello."
+hero1.attack() // "Bjorn attacks with the axe."
+```
+
+### کد کامل مثال
+
+```javascript
+// سازنده‌ها
+function Hero(name, level) {
+  this.name = name
+  this.level = level
+}
+
+function Warrior(name, level, weapon) {
+  Hero.call(this, name, level)
+  this.weapon = weapon
+}
+
+function Healer(name, level, spell) {
+  Hero.call(this, name, level)
+  this.spell = spell
+}
+
+// وصل کردن زنجیره Prototype
+Object.setPrototypeOf(Warrior.prototype, Hero.prototype)
+Object.setPrototypeOf(Healer.prototype, Hero.prototype)
+
+// متدها
+Hero.prototype.greet = function () {
+  return `${this.name} says hello.`
+}
+
+Warrior.prototype.attack = function () {
+  return `${this.name} attacks with the ${this.weapon}.`
+}
+
+Healer.prototype.heal = function () {
+  return `${this.name} casts ${this.spell}.`
+}
+
+// نمونه‌ها
+const hero1 = new Warrior('Bjorn', 1, 'axe')
+const hero2 = new Healer('Kanin', 1, 'cure')
+```
+
+## ۵. جمع‌بندی
+
+جاوااسکریپت برخلاف بسیاری از زبان‌های شی‌گرا، مبتنی بر Prototype است نه کلاس. درک `[[Prototype]]` و زنجیره Prototype به ما کمک می‌کند بفهمیم وراثت واقعاً چگونه کار می‌کند (حتی وقتی از `class` استفاده می‌کنیم، پشت صحنه همین مکانیزم فعال است).
+
+با توابع سازنده و `Object.setPrototypeOf` می‌توانیم سلسله‌مراتب شیء بسازیم و ویژگی‌ها و متدها را به شکل کنترل‌شده به اشتراک بگذاریم.
+
+<KeyTakeaways title="نکات کلیدی">
+  - جاوااسکریپت مبتنی بر Prototype است، نه کلاس.
+  - هر آبجکت یک `[[Prototype]]` داخلی دارد که زنجیره وراثت را تشکیل می‌دهد.
+  - در انتهای زنجیره همیشه `Object.prototype` قرار دارد.
+  - توابع سازنده + `Object.setPrototypeOf` راه کلاسیک ساخت سلسله‌مراتب هستند.
+  - درک Prototype به فهم عمیق‌تر رفتار `class` در جاوااسکریپت مدرن کمک می‌کند.
+</KeyTakeaways>
+```

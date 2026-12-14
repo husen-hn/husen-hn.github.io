@@ -1,0 +1,162 @@
+---
+lang: fa
+title: "کار با کلاس Process در Dart"
+description: "چگونه با کلاس Process در کتابخانه dart:io فرآیندهای سیستم را اجرا کنیم، با آن‌ها تعامل داشته باشیم و خروجی و خطاها را مدیریت کنیم."
+pubDate: 2025-03-26
+readTime: 7
+category: "برنامه‌نویسی"
+---
+
+import KeyTakeaways from '../../../components/blog/KeyTakeaways.astro';
+
+## ۱. کلاس Process چیست؟
+
+کلاس `Process` در کتابخانه `dart:io` به شما امکان می‌دهد فرآیندهای سیستم‌عامل را از داخل کد Dart اجرا کنید و با آن‌ها تعامل داشته باشید. این کلاس برای اجرای دستورات سیستم، اسکریپت‌ها و برنامه‌های خارجی بسیار کاربردی است.
+
+دو روش اصلی برای کار با فرآیندها وجود دارد:
+
+- `Process.run` → اجرای ساده و دریافت نتیجه نهایی
+- `Process.start` → شروع فرآیند و تعامل زنده با آن (stdin / stdout / stderr)
+
+## ۲. اجرای ساده با `Process.run`
+
+اگر فقط می‌خواهید یک دستور را اجرا کنید و نتیجه آن را بعد از اتمام دریافت کنید، از `Process.run` استفاده کنید. این متد منتظر می‌ماند تا فرآیند تمام شود و سپس یک شیء `ProcessResult` برمی‌گرداند.
+
+```dart
+import 'dart:io';
+
+void main() async {
+  final result = await Process.run('ls', ['-l']);
+
+  print(result.stdout);
+  print('Exit code: ${result.exitCode}');
+}
+```
+
+در سیستم‌های شبه یونیکس، دستور `ls -l` محتویات دایرکتوری را به‌صورت جزئیات‌دار لیست می‌کند. در ویندوز می‌توانید به‌جای آن از `'dir'` استفاده کنید.
+
+## ۳. شروع فرآیند و تعامل زنده با `Process.start`
+
+وقتی نیاز دارید در حین اجرای فرآیند با آن ارتباط برقرار کنید (مثلاً خروجی را لحظه‌به‌لحظه بخوانید یا ورودی ارسال کنید)، از `Process.start` استفاده کنید.
+
+```dart
+import 'dart:io';
+import 'dart:convert';
+
+void main() async {
+  final process = await Process.start('ls', ['-l']);
+
+  // خواندن خروجی استاندارد
+  process.stdout.transform(utf8.decoder).listen((data) {
+    print(data);
+  });
+
+  // خواندن خطای استاندارد
+  process.stderr.transform(utf8.decoder).listen((data) {
+    print('Error: $data');
+  });
+
+  // منتظر ماندن برای اتمام فرآیند و دریافت کد خروجی
+  final exitCode = await process.exitCode;
+  print('Process exited with code $exitCode');
+}
+```
+
+نکته: به‌جای `SystemEncoding().decoder` معمولاً از `utf8.decoder` استفاده می‌شود تا سازگاری بهتری داشته باشید.
+
+## ۴. ارسال ورودی به فرآیند (stdin)
+
+گاهی لازم است در حین اجرای فرآیند، داده به آن ارسال کنید. این کار از طریق جریان `stdin` انجام می‌شود.
+
+```dart
+import 'dart:io';
+import 'dart:convert';
+
+void main() async {
+  final process = await Process.start('cat', []);
+
+  // ارسال داده به فرآیند
+  process.stdin.writeln('Hello from Dart!');
+  await process.stdin.close(); // بستن stdin مهم است
+
+  // خواندن خروجی
+  process.stdout.transform(utf8.decoder).listen((data) {
+    print(data);
+  });
+
+  final exitCode = await process.exitCode;
+  print('Process exited with code $exitCode');
+}
+```
+
+دستور `cat` بدون آرگومان، داده‌ای که از stdin دریافت می‌کند را عیناً در stdout چاپ می‌کند. به همین دلیل خروجی «Hello from Dart!» را مشاهده می‌کنید.
+
+## ۵. مدیریت کد خروجی (Exit Code)
+
+کد خروجی فرآیند نشان می‌دهد که آیا اجرا موفقیت‌آمیز بوده یا خیر:
+
+- `0` معمولاً به معنای موفقیت است
+- هر عدد غیر صفر نشان‌دهنده خطا است
+
+```dart
+import 'dart:io';
+
+void main() async {
+  final result = await Process.run('ls', ['-l']);
+
+  print('Exit code: ${result.exitCode}');
+  print(result.stdout);
+
+  if (result.stderr.toString().isNotEmpty) {
+    print('Error: ${result.stderr}');
+  }
+}
+```
+
+## ۶. مدیریت خطاها
+
+هنگام کار با فرآیندها ممکن است با خطاهایی مثل پیدا نشدن دستور یا عدم دسترسی مواجه شوید. بهتر است همیشه از `try/catch` استفاده کنید.
+
+```dart
+import 'dart:io';
+
+void main() async {
+  try {
+    final process = await Process.start('non_existent_command', []);
+    final exitCode = await process.exitCode;
+    print('Process exited with code $exitCode');
+  } catch (e) {
+    print('Failed to start process: $e');
+  }
+}
+```
+
+## ۷. نکات کاربردی
+
+- همیشه `stdin` را بعد از اتمام نوشتن با `close()` ببندید؛ در غیر این صورت بعضی فرآیندها منتظر ورودی بیشتر می‌مانند.
+- برای خواندن خروجی‌ها، استفاده از `utf8.decoder` معمولاً امن‌تر از `SystemEncoding` است.
+- در محیط‌های مختلف (ویندوز، لینوکس، مک) نام دستورات سیستم متفاوت است؛ بهتر است با بررسی `Platform.isWindows` دستور مناسب را انتخاب کنید.
+- برای دستورات پیچیده، می‌توانید از `Process.start` همراه با `shell: true` استفاده کنید (با احتیاط امنیتی).
+
+## ۸. جمع‌بندی
+
+کلاس `Process` ابزار قدرتمندی برای اجرای دستورات سیستم و تعامل با فرآیندهای خارجی در Dart است. دو متد اصلی آن کاربردهای متفاوتی دارند:
+
+| متد            | کاربرد                              | تعامل زنده |
+|----------------|-------------------------------------|------------|
+| `Process.run`  | اجرای ساده و دریافت نتیجه نهایی     | خیر        |
+| `Process.start`| تعامل با stdin / stdout / stderr    | بله        |
+
+با درک درست این دو متد و مدیریت صحیح جریان‌های ورودی/خروجی، می‌توانید ابزارهای خط فرمان و اسکریپت‌های قدرتمندی با Dart بسازید.
+
+برای جزئیات بیشتر به [مستندات رسمی Process](https://api.dart.dev/dart-io/Process-class.html) مراجعه کنید.
+
+<KeyTakeaways title="نکات کلیدی">
+  - از `Process.run` برای اجرای ساده و دریافت نتیجه نهایی استفاده کنید.
+  - از `Process.start` وقتی نیاز به تعامل زنده با فرآیند دارید.
+  - همیشه `stdin` را بعد از نوشتن ببندید.
+  - کد خروجی `0` معمولاً نشانه موفقیت است.
+  - مدیریت خطا با `try/catch` ضروری است.
+  - برای خواندن خروجی‌ها ترجیحاً از `utf8.decoder` استفاده کنید.
+</KeyTakeaways>
+```

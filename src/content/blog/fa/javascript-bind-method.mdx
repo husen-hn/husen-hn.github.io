@@ -1,0 +1,138 @@
+---
+lang: fa
+title: "آشنایی با متد bind() در جاوااسکریپت"
+description: "چگونه با متد bind() مقدار this را تنظیم کنیم، آرگومان‌های از پیش تعیین‌شده بسازیم و در event handlerها از آن استفاده کنیم."
+pubDate: 2023-04-12
+readTime: 6
+category: "برنامه‌نویسی"
+---
+
+import KeyTakeaways from '../../../components/blog/KeyTakeaways.astro';
+
+## ۱. متد `bind()` چیست؟
+
+متد `bind()` یکی از مهم‌ترین ابزارهای کار با توابع در جاوااسکریپت است. این متد یک **تابع جدید** می‌سازد که:
+
+- مقدار `this` آن به آبجکت مورد نظر ما قفل شده است.
+- می‌تواند آرگومان‌های از پیش تعیین‌شده داشته باشد.
+
+نکته مهم: `bind()` تابع اصلی را تغییر نمی‌دهد؛ همیشه یک نسخه جدید برمی‌گرداند.
+
+در ادامه مهم‌ترین کاربردهای عملی آن را بررسی می‌کنیم.
+
+## ۲. تنظیم مقدار `this` برای یک تابع
+
+یکی از رایج‌ترین استفاده‌های `bind()`، قفل کردن مقدار `this` روی یک آبجکت خاص است؛ بدون اینکه تابع اصلی را تغییر دهیم.
+
+```javascript
+const studentA = {
+  name: 'Sophia',
+  score: 85,
+  result() {
+    console.log(`${this.name}'s score is ${this.score}.`)
+  }
+}
+
+const studentB = {
+  name: 'Lucas',
+  score: 92
+}
+
+const boundResult = studentA.result.bind(studentB)
+
+boundResult() // Lucas's score is 92.
+```
+
+در این مثال:
+
+- متد `result` متعلق به `studentA` است.
+- با `bind(studentB)` مقدار `this` را برای همیشه به `studentB` قفل می‌کنیم.
+- وقتی `boundResult()` صدا زده می‌شود، `this` دیگر به `studentA` اشاره نمی‌کند.
+
+این تکنیک زمانی مفید است که می‌خواهید یک متد را در زمینه (context) دیگری اجرا کنید.
+
+## ۳. ایجاد تابع با آرگومان‌های از پیش تعیین‌شده (Partial Application)
+
+`bind()` به شما اجازه می‌دهد بعضی از آرگومان‌ها را از قبل ثابت کنید و بقیه را بعداً ارسال کنید.
+
+```javascript
+function multiply(x, y) {
+  return x * y
+}
+
+const multiplyByFive = multiply.bind(null, 5)
+
+console.log(multiplyByFive(3)) // 15
+console.log(multiplyByFive(4)) // 20
+```
+
+توضیح:
+
+- آرگومان اول `bind` مقدار `this` است. چون در این تابع به `this` نیازی نداریم، `null` می‌فرستیم.
+- آرگومان دوم (`5`) به‌صورت دائمی به‌عنوان اولین پارامتر تابع جدید تنظیم می‌شود.
+- حالا `multiplyByFive` فقط یک آرگومان می‌گیرد و آن را در ۵ ضرب می‌کند.
+
+### مثال پیشرفته‌تر با چند آرگومان
+
+```javascript
+function product(a, b, c) {
+  return a * b * c
+}
+
+const doubleProduct = product.bind(null, 2)
+
+console.log(doubleProduct(3, 4)) // 24  (2 * 3 * 4)
+console.log(doubleProduct(5, 6)) // 60  (2 * 5 * 6)
+```
+
+اینجا اولین آرگومان برای همیشه `2` است و دو آرگومان بعدی هنگام فراخوانی ارسال می‌شوند.
+
+## ۴. استفاده از `bind()` در Event Handlerها
+
+یکی از کاربردهای بسیار رایج `bind()` در مدیریت رویدادهاست. وقتی متدی از یک آبجکت را به‌عنوان event handler ثبت می‌کنید، مقدار `this` به‌طور پیش‌فرض تغییر می‌کند. با `bind` می‌توانید آن را کنترل کنید.
+
+```javascript
+const buttonController = {
+  button: document.getElementById('myButton'),
+  message: 'Button clicked!',
+
+  handleClick() {
+    console.log(this.message)
+  },
+
+  init() {
+    this.button.addEventListener('click', this.handleClick.bind(this))
+  }
+}
+
+buttonController.init()
+```
+
+بدون `bind(this)`، وقتی روی دکمه کلیک شود، `this` داخل `handleClick` به خود دکمه اشاره می‌کند و `this.message` مقدار `undefined` می‌گیرد.
+
+با `bind(this)` مقدار `this` برای همیشه به آبجکت `buttonController` قفل می‌شود.
+
+## ۵. نکات مهم هنگام استفاده از `bind()`
+
+- `bind()` همیشه یک **تابع جدید** برمی‌گرداند. تابع اصلی دست‌نخورده باقی می‌ماند.
+- اگر فقط می‌خواهید `this` را تغییر دهید و بلافاصله تابع را اجرا کنید، معمولاً از `call()` یا `apply()` استفاده می‌شود. `bind()` برای زمانی است که می‌خواهید تابع را بعداً صدا بزنید.
+- در کدهای مدرن، گاهی به‌جای `bind` از arrow function استفاده می‌شود؛ چون arrow function مقدار `this` را از محیط اطراف خود به ارث می‌برد. با این حال، درک `bind` هنوز ضروری است.
+
+## ۶. جمع‌بندی
+
+متد `bind()` ابزاری قدرتمند برای کنترل دقیق `this` و ساخت نسخه‌های تخصصی از توابع است. سه کاربرد اصلی آن عبارتند از:
+
+1. قفل کردن مقدار `this`
+2. ایجاد تابع با آرگومان‌های از پیش تعیین‌شده (Partial Application)
+3. استفاده امن از متدهای آبجکت به‌عنوان event handler
+
+با تسلط بر این متد، کنترل بیشتری روی رفتار توابع در جاوااسکریپت خواهید داشت.
+
+<KeyTakeaways title="نکات کلیدی">
+  - `bind()` یک تابع جدید می‌سازد و تابع اصلی را تغییر نمی‌دهد.
+  - اولین آرگومان `bind` مقدار `this` را تعیین می‌کند.
+  - آرگومان‌های بعدی به‌صورت از پیش تعیین‌شده در تابع جدید ذخیره می‌شوند.
+  - در event handlerها برای حفظ context بسیار کاربردی است.
+  - برای اجرای فوری تابع با `this` مشخص، معمولاً `call` یا `apply` مناسب‌تر هستند.
+</KeyTakeaways>
+```
