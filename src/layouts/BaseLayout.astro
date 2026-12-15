@@ -26,23 +26,42 @@ const {
 const dir = lang === 'fa' ? 'rtl' : 'ltr';
 
 // Base schema on every page: Person, Organization + WebSite
-// Page-specific schema (e.g. BlogPosting) is merged in via the `jsonLd` prop
 const baseJsonLd = [personSchema(lang), organizationSchema(lang), websiteSchema(lang)];
 const pageJsonLd = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
 const allJsonLd = [...baseJsonLd, ...pageJsonLd];
 ---
 
 <!DOCTYPE html>
-<html lang={lang} dir={dir}>
+<html lang={lang} dir={dir} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Theme init: prevent flash of wrong theme -->
+    <script is:inline>
+      (function () {
+        const DARK = "dark";
+        const LIGHT = "light";
+        const THEME_KEY = "portfolio-theme";
+        const htmlEl = document.documentElement;
+        let stored = null;
+        try {
+          stored = localStorage.getItem(THEME_KEY);
+        } catch (e) {}
+        // Use the saved choice; otherwise follow the OS, falling back to light
+        const systemDark =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme =
+          stored === DARK || stored === LIGHT ? stored : systemDark ? DARK : LIGHT;
+        htmlEl.setAttribute("data-theme", theme);
+      })();
+    </script>
     <Seo title={title} description={description} ogType={ogType} ogImage={ogImage} />
     <JsonLd data={allJsonLd} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link

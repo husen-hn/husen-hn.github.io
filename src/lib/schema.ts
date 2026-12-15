@@ -1,7 +1,7 @@
 import type { Lang } from "../i18n/ui";
 
-// ⚠️ Update this to your real domain — must match `site` in astro.config.mjs
-const SITE_URL = "https://your-real-domain.com";
+// Keep in sync with `site` in astro.config.mjs (read from Astro when available)
+const SITE_URL = (import.meta.env.SITE ?? "https://apos.ir").replace(/\/$/, "");
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;

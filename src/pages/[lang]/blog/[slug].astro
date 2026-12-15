@@ -106,7 +106,7 @@ const articleJsonLd = [
         <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
           <div class="flex items-center gap-gutter-md">
             <img
-              src="https://lh3.googleusercontent.com/aida/ALJJyrB1OHK_4FB1FTYvNMJ3k6ju2EJwV2xN58qhnjdW19JE7BOahiTMSWpD8-2pX17bAxWOFsPnw-FUrb2SDCHETRVMhCo_0fckipyiBqMKk-Dkvqtpr4hK1YMLI8r8ILI1Qnyiw_NAYsiXOOz7EoE8Eu9V7CJNug8HlusMLcraXQnQH_0PwVN6twC4ko5Wi2vIjrNiSkps9LtxEBU_jkGy0CJ8JtOObzMxUjs6cBghYl6ZdYbrZxT2jWzZ-gxI"
+              src="/images/profile.webp"
               alt={t('railName')}
               class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0"
             />
@@ -191,5 +191,80 @@ const articleJsonLd = [
         label.textContent = 'Failed';
       }
     });
+  </script>
+
+  <script is:inline>
+    (function () {
+      var isFa = document.documentElement.lang === 'fa';
+      var copyLabel = isFa ? 'کپی' : 'Copy';
+      var copiedLabel = isFa ? 'کپی شد' : 'Copied!';
+      var ariaLabel = isFa ? 'کپی کد' : 'Copy code';
+
+      document.querySelectorAll('article.prose-article pre.astro-code').forEach(function (pre) {
+        if (pre.closest('.code-block')) return;
+
+        var block = document.createElement('div');
+        block.className = 'code-block';
+
+        var header = document.createElement('div');
+        header.className = 'code-block__header';
+
+        var meta = document.createElement('div');
+        meta.className = 'code-block__meta';
+        meta.innerHTML = '<span class="code-block__dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+        var lang = document.createElement('span');
+        lang.className = 'code-block__lang';
+        lang.textContent = pre.getAttribute('data-language') || 'code';
+        meta.appendChild(lang);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-block__copy';
+        btn.setAttribute('aria-label', ariaLabel);
+        btn.innerHTML =
+          '<span class="material-symbols-outlined" aria-hidden="true">content_copy</span>' +
+          '<span class="code-block__copy-label"></span>';
+        var label = btn.querySelector('.code-block__copy-label');
+        var icon = btn.querySelector('.material-symbols-outlined');
+        label.textContent = copyLabel;
+
+        btn.addEventListener('click', function () {
+          var text = pre.innerText.replace(/\n$/, '');
+          var showCopied = function () {
+            btn.classList.add('is-copied');
+            label.textContent = copiedLabel;
+            icon.textContent = 'check';
+            setTimeout(function () {
+              btn.classList.remove('is-copied');
+              label.textContent = copyLabel;
+              icon.textContent = 'content_copy';
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showCopied).catch(function () {});
+          }
+        });
+
+        header.appendChild(meta);
+        header.appendChild(btn);
+        block.appendChild(header);
+        pre.parentNode.insertBefore(block, pre);
+        block.appendChild(pre);
+      });
+
+      document.querySelectorAll('article.prose-article table').forEach(function (table) {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+
+        var wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', isFa ? 'جدول' : 'Table');
+
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    })();
   </script>
 </BaseLayout>

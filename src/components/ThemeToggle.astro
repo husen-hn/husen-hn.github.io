@@ -1,0 +1,85 @@
+---
+interface Props {
+  lang: "en" | "fa";
+}
+const { lang } = Astro.props;
+
+const toggleLabel = lang === "fa" ? "تغییر پوسته" : "Toggle theme";
+const darkLabel = lang === "fa" ? "حالت شب" : "Dark mode";
+const lightLabel = lang === "fa" ? "حالت روز" : "Light mode";
+---
+
+<!-- Theme toggle button -->
+<button
+  id="theme-toggle"
+  class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors shrink-0"
+  aria-label={toggleLabel}
+  title={darkLabel}
+  data-dark-label={darkLabel}
+  data-light-label={lightLabel}
+>
+  <span class="theme-icon-light material-symbols-outlined text-title-lg" aria-hidden="true">brightness_4</span>
+  <span class="theme-icon-dark material-symbols-outlined text-title-lg" aria-hidden="true">brightness_7</span>
+</button>
+
+<style>
+  .theme-icon-dark {
+    display: none;
+  }
+  html[data-theme="dark"] .theme-icon-light {
+    display: none;
+  }
+  html[data-theme="dark"] .theme-icon-dark {
+    display: inline-block;
+  }
+</style>
+
+<script>
+  const toggleBtn = document.getElementById("theme-toggle");
+  const htmlEl = document.documentElement;
+
+  const DARK = "dark";
+  const LIGHT = "light";
+  const THEME_KEY = "portfolio-theme";
+
+  const darkLabel = toggleBtn?.dataset.darkLabel ?? "Dark mode";
+  const lightLabel = toggleBtn?.dataset.lightLabel ?? "Light mode";
+
+  function getStoredTheme() {
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      return stored === DARK || stored === LIGHT ? stored : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getSystemTheme() {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+  }
+
+  function applyTheme(theme: string) {
+    htmlEl.setAttribute("data-theme", theme);
+    if (toggleBtn) {
+      toggleBtn.title = theme === DARK ? lightLabel : darkLabel;
+    }
+  }
+
+  // Apply the saved choice, or follow the OS preference on first visit
+  applyTheme(getStoredTheme() ?? getSystemTheme());
+
+  toggleBtn?.addEventListener("click", () => {
+    const next = htmlEl.getAttribute("data-theme") === DARK ? LIGHT : DARK;
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (e) {}
+  });
+
+  // Follow live OS changes only while the user has not picked a theme manually
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", () => {
+      if (!getStoredTheme()) applyTheme(getSystemTheme());
+    });
+</script>

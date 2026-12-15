@@ -47,24 +47,18 @@ export default defineConfig({
             ],
           },
           {
-            title: "Open Source & AI",
-            entries: [
-              { url: "/en/blog/nyx-converter/", title: "Nyx Converter Package (EN)", description: "Published Flutter package for audio/video format, codec, and media transformation." },
-              { url: "/fa/blog/nyx-converter/", title: "Nyx Converter Package (FA)", description: "پکیج منتشرشده فلاتر برای تبدیل فرمت و کدک‌های صوتی و تصویری." },
-            ],
-          },
-          {
             title: "Blog (English)",
             entries: [
-              { url: "/en/blog/offline-first-pos/", title: "Offline-First POS Architecture", description: "Why local queueing keeps checkouts running." },
-              { url: "/en/blog/flutter-django/", title: "Flutter & Django at Scale", description: "Typed API contracts for mobile + backend." },
+              { url: "/en/blog/abstract-classes-vs-interfaces-in-dart-astro/", title: "Abstract Classes vs Interfaces in Dart", description: "Implicit interfaces, abstract classes, class modifiers, and extends vs implements." },
             ],
           },
           {
             title: "Blog (Persian)",
             entries: [
-              { url: "/fa/blog/offline-first-pos/", title: "Offline-First POS (FA)", description: "معماری آفلاین‌فرست برای فروشگاه‌ها." },
-              { url: "/fa/blog/flutter-mvp/", title: "Flutter MVP (FA)", description: "چرا استارتاپ‌ها باید با فلاتر شروع کنند." },
+              { url: "/fa/blog/dart-process-class/", title: "کار با کلاس Process در Dart", description: "اجرای دستورات سیستم و تعامل با فرآیندهای خارجی در Dart." },
+              { url: "/fa/blog/javascript-bind-method/", title: "آشنایی با متد bind() در جاوااسکریپت", description: "نحوه کار متد bind و کنترل this در جاوااسکریپت." },
+              { url: "/fa/blog/javascript-functional-programming/", title: "آشنایی با برنامه‌نویسی تابعی در جاوااسکریپت", description: "مفاهیم و الگوهای برنامه‌نویسی تابعی در جاوااسکریپت." },
+              { url: "/fa/blog/javascript-prototype/", title: "درک Prototype در جاوا اسکریپت", description: "زنجیره Prototype و تفاوت آن با وراثت کلاسی." },
             ],
           },
         ],
@@ -151,6 +145,16 @@ export default defineConfig({
       },
     }),
   ],
+  markdown: {
+    shikiConfig: {
+      themes: {
+        light: "github-light",
+        dark: "github-dark",
+      },
+      defaultColor: false,
+      wrap: false,
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

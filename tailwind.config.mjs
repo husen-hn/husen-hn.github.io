@@ -5,6 +5,7 @@ export default {
     extend: {
       colors: {
         accent: "#EA580C",
+        // Light theme (Material Design 3)
         "light-primary": "#00652C",
         "light-on-primary": "#FFFFFF",
         "light-primary-container": "#15803D",
@@ -20,6 +21,22 @@ export default {
         "light-on-surface": "#181D17",
         "light-on-surface-variant": "#3F493F",
         "light-outline-variant": "#BECABC",
+        // Dark theme (Material Design 3 Dark)
+        "dark-primary": "#4CAF50",
+        "dark-on-primary": "#000000",
+        "dark-primary-container": "#2D5E3C",
+        "dark-secondary-container": "#2D4E3C",
+        "dark-on-secondary-container": "#9FDCA9",
+        "dark-tertiary": "#FB8D4D",
+        "dark-tertiary-container": "#5A3B00",
+        "dark-on-tertiary-container": "#FFD6B3",
+        "dark-surface": "#1B1E1B",
+        "dark-surface-container-lowest": "#0D0F0D",
+        "dark-surface-container-low": "#141714",
+        "dark-surface-container": "#1C1F1C",
+        "dark-on-surface": "#E8EBE7",
+        "dark-on-surface-variant": "#B9BCB5",
+        "dark-outline-variant": "#4A4D49",
       },
       borderRadius: {
         sm: "6px",
@@ -43,6 +60,14 @@ export default {
         title: ['"Instrument Sans"', "sans-serif"],
         body: ['"Instrument Sans"', "sans-serif"],
         label: ['"Instrument Sans"', "sans-serif"],
+        mono: [
+          '"JetBrains Mono"',
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace",
+        ],
       },
       fontSize: {
         "display-lg": [

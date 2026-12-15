@@ -11,9 +11,13 @@ CORE_PAGES:
   - https://apos.ir/en/ : Portfolio overview and selected work
   - https://apos.ir/fa/ : Persian portfolio overview
   - https://apos.ir/en/how-i-help/ : Services and engagement models
+  - https://apos.ir/fa/how-i-help/ : خدمات و مدل‌های همکاری
   - https://apos.ir/en/resume/ : Interactive CV
-  - https://yapos.iren/contact/ : Direct inquiry and channels
+  - https://apos.ir/fa/resume/ : رزومه تعاملی
+  - https://apos.ir/en/contact/ : Direct inquiry and channels
+  - https://apos.ir/fa/contact/ : ارتباط مستقیم
   - https://apos.ir/en/book-call/ : 20-minute discovery call booking
+  - https://apos.ir/fa/book-call/ : رزرو جلسه ۲۰ دقیقه‌ای
 
 OPEN_SOURCE_AND_AI:
   - https://github.com/xaus-group/nyx_converter : Nyx Converter — Open-source Flutter package for audio/video format, codec, and media transformation
@@ -21,14 +25,13 @@ OPEN_SOURCE_AND_AI:
   - https://github.com/husen-hn/SilentMoon : SilentMoon — Multilingual meditation app template
 
 BLOG_EN:
-  - https://apos.ir/en/blog/offline-first-pos/ : Offline-First POS Architecture
-  - https://apos.ir/en/blog/flutter-django/ : Flutter & Django at Scale
-  - https://apos.ir/en/blog/nyx-converter/ : Nyx Converter Package
+  - https://apos.ir/en/blog/abstract-classes-vs-interfaces-in-dart-astro/ : Abstract Classes vs Interfaces in Dart
 
 BLOG_FA:
-  - https://apos.ir/fa/blog/offline-first-pos/ : معماری آفلاین‌فرست برای فروشگاه‌ها
-  - https://apos.ir/fa/blog/flutter-mvp/ : چرا استارتاپ‌ها باید با فلاتر شروع کنند
-  - https://apos.ir/fa/blog/nyx-converter/ : ساخت پکیج رسانه‌ای در فلاتر
+  - https://apos.ir/fa/blog/dart-process-class/ : کار با کلاس Process در Dart
+  - https://apos.ir/fa/blog/javascript-bind-method/ : آشنایی با متد bind() در جاوااسکریپت
+  - https://apos.ir/fa/blog/javascript-functional-programming/ : آشنایی با برنامه‌نویسی تابعی در جاوااسکریپت
+  - https://apos.ir/fa/blog/javascript-prototype/ : درک Prototype در جاوا اسکریپت
 
 AI_AGENTS_AND_RAG:
   - https://apos.ir/en/how-i-help/ : AI Agents & RAG service package

@@ -1,6 +1,7 @@
 ---
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
@@ -52,7 +53,7 @@ const navItems = [
       ))}
     </nav>
 
-    <!-- Right side: Desktop CTA (md+) + Mobile hamburger (< md) -->
+    <!-- Right side: Desktop CTA (md+) + Mobile hamburger (< md) + Theme toggle -->
     <div class="flex items-center gap-gutter-sm shrink-0">
       <a
         href={`${prefix}/book-call/`}
@@ -61,6 +62,8 @@ const navItems = [
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
         <span>{t('headerCta')}</span>
       </a>
+
+      <ThemeToggle lang={lang} />
 
       <button
         type="button"

@@ -376,13 +376,13 @@ class Bicycle implements Vehicle {
 Even though `Vehicle` already provides implementations for both methods,
 `Bicycle` must implement them because it uses `implements`.
 
-  Feature                                 `extends`                       `implements`
-  --------------------------------------- ------------------------------- --------------------------
-  Relationship                            Inheritance                     Interface implementation
-  Reuses superclass implementations       Yes                             No
-  Must implement concrete members again   No, unless overriding           Yes
-  Can use multiple types                  One superclass                  Multiple interfaces
-  Main purpose                            Reuse and specialize behavior   Satisfy a contract
+| Feature | `extends` | `implements` |
+| --- | --- | --- |
+| Relationship | Inheritance | Interface implementation |
+| Reuses superclass implementations | Yes | No |
+| Must implement concrete members again | No, unless overriding | Yes |
+| Can use multiple types | One superclass | Multiple interfaces |
+| Main purpose | Reuse and specialize behavior | Satisfy a contract |
 
 ## 7. Can a Class Implement Multiple Interfaces?
 
@@ -421,34 +421,15 @@ those capabilities to come from one shared superclass.
 
 The following table summarizes the main differences:
 
-  -------------------------------------------------------------------------------------
-  Feature           `abstract class`   `interface class`   `abstract interface class`
-  ----------------- ------------------ ------------------- ----------------------------
-  Can be            No                 Yes, if concrete    No
-  instantiated                                             
-
-  Can be extended   Yes                No                  No
-  outside its                                              
-  library                                                  
-
-  Can be            Yes                Yes                 Yes
-  implemented                                              
-  outside its                                              
-  library                                                  
-
-  Can contain       Yes                Yes                 Yes
-  concrete methods                                         
-
-  Can contain       Yes                Only if also        Yes
-  abstract members                     abstract            
-
-  Can contain       Yes                Yes                 Yes
-  fields and                                               
-  constructors                                             
-
-  Typical purpose   Shared base        Restrict external   Define an implementable
-                    implementation     inheritance         contract
-  -------------------------------------------------------------------------------------
+| Feature | `abstract class` | `interface class` | `abstract interface class` |
+| --- | --- | --- | --- |
+| Can be instantiated | No | Yes, if concrete | No |
+| Can be extended outside its library | Yes | No | No |
+| Can be implemented outside its library | Yes | Yes | Yes |
+| Can contain concrete methods | Yes | Yes | Yes |
+| Can contain abstract members | Yes | Only if also abstract | Yes |
+| Can contain fields and constructors | Yes | Yes | Yes |
+| Typical purpose | Shared base implementation | Restrict external inheritance | Define an implementable contract |
 
 **Important:** The restrictions introduced by `interface` apply across
 library boundaries. Within the library that declares the class, the
