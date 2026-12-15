@@ -22,9 +22,11 @@ Personal portfolio, services, resume, and bilingual (English / Persian) blog. Bu
 
 The repository (`husen-hn.github.io`) is a GitHub user site, so it is served from the domain root.
 
-1. Push to the `master` branch. The workflow in `.github/workflows/deploy-pages.yml` builds the site and deploys `dist/` on every push (and can be run manually).
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions** once.
+1. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions** (one time).
+2. Push to `master` (or run the workflow manually). `.github/workflows/deploy-pages.yml` installs dependencies, builds the site, and deploys `dist/` on every push.
 3. The site is published at `https://husen-hn.github.io/`.
+
+> The workflow uses the default `GITHUB_TOKEN`, which cannot enable Pages by itself. If the run stops at **Enable GitHub Actions Pages**, repeat step 1 and re-run the workflow.
 
 The canonical URL, sitemap, and structured data use `https://apos.ir`, configured via `site` in `astro.config.mjs`. To use the custom domain:
 

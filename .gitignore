@@ -10,6 +10,9 @@ dist/
 # dependencies
 node_modules/
 
+# stray nested Astro starter (was accidentally committed as a broken submodule)
+/portfolio/
+
 # logs
 npm-debug.log*
 yarn-debug.log*
