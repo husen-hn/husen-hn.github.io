@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  lang="en"
+  title="Page not found — Hossein Hassannejad"
+  description="The page you were looking for could not be found."
+>
+  <div class="min-h-screen w-full">
+    <Header lang="en" />
+
+    <main class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+      <div class="max-w-3xl flex flex-col gap-gutter-xl">
+        <section class="flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">404</span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+            This page drifted off the grid.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            The page you were looking for doesn't exist, may have moved, or the link is broken.
+          </p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
+            <a href="/en/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              Back to Home
+            </a>
+            <a href="/en/blog/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
+              Read the Blog
+            </a>
+          </div>
+        </section>
+
+        <section dir="rtl" lang="fa" class="border-t border-light-outline-variant pt-gutter-xl flex flex-col gap-gutter-md" style="font-family: 'Vazirmatn', sans-serif;">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">۴۰۴</span>
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
+            صفحه‌ای که دنبالش بودید پیدا نشد.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            ممکن است آدرس اشتباه باشد، صفحه حذف شده باشد یا لینک تغییر کرده باشد.
+          </p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
+            <a href="/fa/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+              بازگشت به صفحه اصلی
+            </a>
+            <a href="/fa/blog/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
+              مطالعه وبلاگ
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <Footer lang="en" />
+    </main>
+  </div>
+</BaseLayout>

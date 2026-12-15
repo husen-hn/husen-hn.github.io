@@ -1,8 +1,11 @@
 {
-  "name": "allahveranlu",
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "husen",
   "compatibility_date": "2026-12-13",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
   },
   "observability": {
     "enabled": true
