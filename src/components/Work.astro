@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/urls';
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 import { projects } from '../data/projects';
@@ -6,7 +7,7 @@ import { projects } from '../data/projects';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const prefix = `/${lang}`;
+const prefix = withBase(`/${lang}`);
 
 function resolveHref(action: typeof projects[number]['action']): string {
   if (action.type === 'book') return `${prefix}/book-call/`;

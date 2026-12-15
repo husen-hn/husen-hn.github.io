@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/urls';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -23,10 +24,10 @@ import Footer from '../components/Footer.astro';
             The page you were looking for doesn't exist, may have moved, or the link is broken.
           </p>
           <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
-            <a href="/en/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            <a href={withBase("/en/")} class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
               Back to Home
             </a>
-            <a href="/en/blog/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
+            <a href={withBase("/en/blog/")} class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
               Read the Blog
             </a>
           </div>
@@ -41,10 +42,10 @@ import Footer from '../components/Footer.astro';
             ممکن است آدرس اشتباه باشد، صفحه حذف شده باشد یا لینک تغییر کرده باشد.
           </p>
           <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
-            <a href="/fa/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            <a href={withBase("/fa/")} class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
               بازگشت به صفحه اصلی
             </a>
-            <a href="/fa/blog/" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
+            <a href={withBase("/fa/blog/")} class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container transition-colors">
               مطالعه وبلاگ
             </a>
           </div>

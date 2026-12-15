@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../../lib/urls';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
@@ -23,7 +24,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { lang } = Astro.params as { lang: Lang };
 const t = useTranslations(lang);
-const prefix = `/${lang}`;
+const prefix = withBase(`/${lang}`);
 
 const { Content, headings } = await render(entry);
 const tocHeadings = headings.filter((h) => h.depth === 2);
@@ -53,8 +54,8 @@ const articleJsonLd = [
     lang,
   }),
   breadcrumbSchema([
-    { name: t('brandName'), url: new URL(`/${lang}/`, siteUrl).toString() },
-    { name: t('navBlog'),  url: new URL(`/${lang}/blog/`, siteUrl).toString() },
+    { name: t('brandName'), url: new URL(withBase(`/${lang}/`), siteUrl).toString() },
+    { name: t('navBlog'),  url: new URL(withBase(`/${lang}/blog/`), siteUrl).toString() },
     { name: entry.data.title, url: articleUrl },
   ]),
 ];
@@ -79,7 +80,7 @@ const articleJsonLd = [
             <span>{t('backToBlog')}</span>
           </a>
           {translation && (
-            <a href={`/${otherLang}/blog/${slug}/`} class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors">
+            <a href={withBase(`/${otherLang}/blog/${slug}/`)} class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">translate</span>
               <span>{otherLang === 'fa' ? 'خواندن نسخه فارسی' : 'Read English Edition'}</span>
             </a>
@@ -106,7 +107,7 @@ const articleJsonLd = [
         <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
           <div class="flex items-center gap-gutter-md">
             <img
-              src="/images/profile.webp"
+              src={withBase("/images/profile.webp")}
               alt={t('railName')}
               class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0"
             />

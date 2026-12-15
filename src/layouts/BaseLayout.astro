@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/urls';
 import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
@@ -68,10 +69,10 @@ const allJsonLd = [...baseJsonLd, ...pageJsonLd];
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")}>
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase("/favicon-32x32.png")}>
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase("/favicon-16x16.png")}>
+    <link rel="manifest" href={withBase("/site.webmanifest")}>
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
     <slot />

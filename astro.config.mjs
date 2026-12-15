@@ -3,11 +3,51 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { agentmarkup } from "@agentmarkup/astro";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SITE_URL = "https://apos.ir";
+const SITE_URL = (process.env.SITE_URL ?? "https://apos.ir").replace(/\/$/, "");
+// Set BASE_PATH when deploying to a GitHub Pages project site (e.g. "/husen").
+// Leave it unset (or "/") for a user site or a custom domain at the root.
+const BASE_PATH = (process.env.BASE_PATH ?? "/").replace(/\/$/, "") || "/";
+const SITE_BASE = `${SITE_URL}${BASE_PATH === "/" ? "" : BASE_PATH}`;
+
+// @agentmarkup/astro injects a hard-coded href="/llms.txt" discovery link.
+// Rewrite it after the integration runs so project-site deployments stay base-aware.
+function baseAwareDiscoveryLink() {
+  return {
+    name: "base-aware-discovery-link",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        if (BASE_PATH === "/") return;
+        const outDir = fileURLToPath(dir);
+
+        async function walk(directory) {
+          for (const entry of await readdir(directory, { withFileTypes: true })) {
+            const file = join(directory, entry.name);
+            if (entry.isDirectory()) {
+              await walk(file);
+            } else if (entry.name.endsWith(".html")) {
+              const html = await readFile(file, "utf8");
+              const next = html.replaceAll(
+                'href="/llms.txt"',
+                `href="${BASE_PATH}/llms.txt"`,
+              );
+              if (next !== html) await writeFile(file, next, "utf8");
+            }
+          }
+        }
+
+        await walk(outDir);
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: SITE_URL,
+  base: BASE_PATH,
   trailingSlash: "always",
   i18n: {
     defaultLocale: "en",
@@ -28,7 +68,7 @@ export default defineConfig({
     agentmarkup({
       name: "Hossein Hassannejad — Portfolio",
       description: "Flutter & Backend Engineer portfolio with AI agents & RAG services, POS systems, and open-source packages.",
-      site: SITE_URL,
+      site: SITE_BASE,
       llmsTxt: {
         sections: [
           {
@@ -64,23 +104,21 @@ export default defineConfig({
         ],
       },
       aiCrawlers: {
-        allow: [
-          "GPTBot",
-          "ChatGPT-User",
-          "OAI-SearchBot",
-          "ClaudeBot",
-          "anthropic-ai",
-          "PerplexityBot",
-          "Google-Extended",
-          "CCBot",
-          "Applebot-Extended",
-          "Cohere-AIbot",
-        ],
+        GPTBot: "allow",
+        "ChatGPT-User": "allow",
+        "OAI-SearchBot": "allow",
+        ClaudeBot: "allow",
+        "anthropic-ai": "allow",
+        PerplexityBot: "allow",
+        "Google-Extended": "allow",
+        CCBot: "allow",
+        "Applebot-Extended": "allow",
+        "Cohere-AIbot": "allow",
       },
       agentCard: {
         name: "Hossein Hassannejad — Portfolio AI Agent",
         description: "AI-accessible agent card for Hossein Hassannejad's portfolio. Provides service discovery for Flutter & backend engineering, AI agents & RAG, POS systems, and booking capabilities.",
-        url: SITE_URL,
+        url: SITE_BASE,
         version: "1.0.0",
         capabilities: {
           streaming: false,
@@ -89,7 +127,7 @@ export default defineConfig({
         },
         supportedInterfaces: [
           {
-            url: `${SITE_URL}/.well-known/agent-card.json`,
+            url: `${SITE_BASE}/.well-known/agent-card.json`,
             protocolBinding: "JSONRPC-2.0",
             protocolVersion: "2025-03-26",
           },
@@ -133,8 +171,8 @@ export default defineConfig({
       organization: {
         name: "Hossein Hassannejad",
         description: "Flutter & Backend Engineer building production mobile, web, and POS-integrated applications.",
-        url: SITE_URL,
-        logo: `${SITE_URL}/og-default.png`,
+        url: SITE_BASE,
+        logo: `${SITE_BASE}/og-default.png`,
         sameAs: [
           "https://github.com/husen-hn",
           "https://www.linkedin.com/in/hossein-hassannejad",
@@ -144,6 +182,7 @@ export default defineConfig({
         enabled: true,
       },
     }),
+    baseAwareDiscoveryLink(),
   ],
   markdown: {
     shikiConfig: {

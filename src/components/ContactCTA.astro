@@ -1,10 +1,11 @@
 ---
+import { withBase } from '../lib/urls';
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const prefix = `/${lang}`;
+const prefix = withBase(`/${lang}`);
 ---
 
 <section id="contact" class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">

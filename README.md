@@ -20,21 +20,34 @@ Personal portfolio, services, resume, and bilingual (English / Persian) blog. Bu
 
 ## Deploy to GitHub Pages
 
-The repository (`husen-hn.github.io`) is a GitHub user site, so it is served from the domain root.
+The repository (`husen-hn/husen`) is a GitHub Pages **project site**, published at **https://husen-hn.github.io/husen/**.
 
 1. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions** (one time).
 2. Push to `master` (or run the workflow manually). `.github/workflows/deploy-pages.yml` installs dependencies, builds the site, and deploys `dist/` on every push.
-3. The site is published at `https://husen-hn.github.io/`.
+3. The site is published at `https://husen-hn.github.io/husen/`.
 
 > The workflow uses the default `GITHUB_TOKEN`, which cannot enable Pages by itself. If the run stops at **Enable GitHub Actions Pages**, repeat step 1 and re-run the workflow.
 
-The canonical URL, sitemap, and structured data use `https://apos.ir`, configured via `site` in `astro.config.mjs`. To use the custom domain:
+The workflow computes the correct base path automatically:
 
-1. Add `apos.ir` under **Settings → Pages → Custom domain** (this creates the `CNAME` record for the deployment).
-2. Point the domain's DNS at GitHub Pages (`A`/`AAAA` records for the apex, or a `CNAME` for `www`).
-3. Enable **Enforce HTTPS**.
+- A repository named `<owner>.github.io` is served from `/`.
+- Any other repository is served from `/<repository>/` (currently `/husen`).
 
-If you prefer the default `husen-hn.github.io` URL instead, change `site` in `astro.config.mjs` to `https://husen-hn.github.io`.
+It also builds with `SITE_URL=https://husen-hn.github.io`, so canonical URLs, Open Graph tags, JSON-LD, the sitemap, and internal links all use the deployed URL. Local builds default to `https://apos.ir` with `base: /`.
+
+### Custom domain (`apos.ir`)
+
+1. Create `public/CNAME` containing `apos.ir`.
+2. In the workflow's **Build site** step, override the deployment URL:
+   ```yaml
+   env:
+     SITE_URL: https://apos.ir
+     BASE_PATH: /
+   ```
+3. Point the domain's DNS at GitHub Pages (`A`/`AAAA` records for the apex, or a `CNAME` for `www`), then enable **Enforce HTTPS** under **Settings → Pages**.
+4. Re-run the deploy workflow.
+
+> `public/llms.txt`, `public/ai.txt`, and `public/robots.txt` contain absolute URLs for the current Pages URL. Update them if you switch to a custom domain.
 
 ## Deploy to Cloudflare Workers (optional)
 
@@ -57,7 +70,7 @@ The first deploy requires `npx wrangler login` and an existing Cloudflare accoun
 │   ├── content/blog/    # MDX articles (en / fa)
 │   ├── i18n/            # UI translations
 │   ├── layouts/         # Base layout, SEO, theme bootstrap
-│   ├── lib/             # Formatting and structured-data helpers
+│   ├── lib/             # Formatting, base-path and structured-data helpers
 │   ├── pages/           # Routes (including 404)
 │   └── styles/          # Global styles and article typography
 ├── astro.config.mjs

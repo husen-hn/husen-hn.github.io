@@ -1,18 +1,19 @@
 ---
+import { withBase } from '../lib/urls';
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const prefix = `/${lang}`;
+const prefix = withBase(`/${lang}`);
 ---
 
 <aside class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
   <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
     <div class="flex items-center gap-gutter-md">
       <img
-        src="/images/profile.webp"
+        src={withBase("/images/profile.webp")}
         alt={t('railName')}
         class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shrink-0"
       />

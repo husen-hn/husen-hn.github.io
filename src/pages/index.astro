@@ -1,17 +1,16 @@
 ---
-// In production, Netlify redirects this route BEFORE the static file is served.
-// In local dev, we fall back to browser-language detection.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>Redirecting…</title>
-    <script is:inline>
+    <script is:inline define:vars={{ base }}>
       const lang = /^fa\b/i.test(navigator.language) ? 'fa' : 'en';
-      location.replace(`/${lang}/`);
+      location.replace(`${base}/${lang}/`);
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+    <noscript><meta http-equiv="refresh" content={`0; url=${base}/en/`} /></noscript>
   </head>
   <body></body>
 </html>

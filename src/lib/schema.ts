@@ -1,7 +1,9 @@
 import type { Lang } from "../i18n/ui";
 
-// Keep in sync with `site` in astro.config.mjs (read from Astro when available)
-const SITE_URL = (import.meta.env.SITE ?? "https://apos.ir").replace(/\/$/, "");
+// Keep in sync with `site`/`base` in astro.config.mjs (read from Astro when available)
+const SITE_ORIGIN = (import.meta.env.SITE ?? "https://apos.ir").replace(/\/$/, "");
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
+const SITE_URL = `${SITE_ORIGIN}${BASE_PATH}`;
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;

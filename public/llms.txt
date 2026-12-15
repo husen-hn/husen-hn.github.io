@@ -4,24 +4,24 @@
 
 ## Core Pages
 
-- [Home (EN)](https://apos.ir/en/): Portfolio overview and selected work.
-- [Home (FA)](https://apos.ir/fa/): Persian portfolio overview.
-- [How I Help (EN)](https://apos.ir/en/how-i-help/): Services and engagement models.
-- [How I Help (FA)](https://apos.ir/fa/how-i-help/): خدمات و مدل‌های همکاری.
-- [Resume (EN)](https://apos.ir/en/resume/): Interactive CV.
-- [Resume (FA)](https://apos.ir/fa/resume/): رزومه تعاملی.
-- [Contact (EN)](https://apos.ir/en/contact/): Direct inquiry and channels.
-- [Contact (FA)](https://apos.ir/fa/contact/): ارتباط مستقیم.
-- [Book a Call (EN)](https://apos.ir/en/book-call/): 20-minute discovery call booking.
-- [Book a Call (FA)](https://apos.ir/fa/book-call/): رزرو جلسه ۲۰ دقیقه‌ای.
+- [Home (EN)](https://husen-hn.github.io/husen/en/): Portfolio overview and selected work.
+- [Home (FA)](https://husen-hn.github.io/husen/fa/): Persian portfolio overview.
+- [How I Help (EN)](https://husen-hn.github.io/husen/en/how-i-help/): Services and engagement models.
+- [How I Help (FA)](https://husen-hn.github.io/husen/fa/how-i-help/): خدمات و مدل‌های همکاری.
+- [Resume (EN)](https://husen-hn.github.io/husen/en/resume/): Interactive CV.
+- [Resume (FA)](https://husen-hn.github.io/husen/fa/resume/): رزومه تعاملی.
+- [Contact (EN)](https://husen-hn.github.io/husen/en/contact/): Direct inquiry and channels.
+- [Contact (FA)](https://husen-hn.github.io/husen/fa/contact/): ارتباط مستقیم.
+- [Book a Call (EN)](https://husen-hn.github.io/husen/en/book-call/): 20-minute discovery call booking.
+- [Book a Call (FA)](https://husen-hn.github.io/husen/fa/book-call/): رزرو جلسه ۲۰ دقیقه‌ای.
 
 ## Blog (English)
 
-- [Abstract Classes vs Interfaces in Dart](https://apos.ir/en/blog/abstract-classes-vs-interfaces-in-dart-astro/): Understanding Dart's implicit interfaces, abstract classes, class modifiers, and when to extend vs implement.
+- [Abstract Classes vs Interfaces in Dart](https://husen-hn.github.io/husen/en/blog/abstract-classes-vs-interfaces-in-dart-astro/): Understanding Dart's implicit interfaces, abstract classes, class modifiers, and when to extend vs implement.
 
 ## Blog (Persian)
 
-- [کار با کلاس Process در Dart](https://apos.ir/fa/blog/dart-process-class/): اجرای دستورات سیستم و تعامل با فرآیندهای خارجی در Dart.
-- [آشنایی با متد bind() در جاوااسکریپت](https://apos.ir/fa/blog/javascript-bind-method/): نحوه کار متد bind و کنترل this در جاوااسکریپت.
-- [آشنایی با برنامه‌نویسی تابعی در جاوااسکریپت](https://apos.ir/fa/blog/javascript-functional-programming/): مفاهیم و الگوهای برنامه‌نویسی تابعی در جاوااسکریپت.
-- [درک Prototype در جاوا اسکریپت: وراثت بدون کلاس](https://apos.ir/fa/blog/javascript-prototype/): زنجیره Prototype و تفاوت آن با وراثت کلاسی.
+- [کار با کلاس Process در Dart](https://husen-hn.github.io/husen/fa/blog/dart-process-class/): اجرای دستورات سیستم و تعامل با فرآیندهای خارجی در Dart.
+- [آشنایی با متد bind() در جاوااسکریپت](https://husen-hn.github.io/husen/fa/blog/javascript-bind-method/): نحوه کار متد bind و کنترل this در جاوااسکریپت.
+- [آشنایی با برنامه‌نویسی تابعی در جاوااسکریپت](https://husen-hn.github.io/husen/fa/blog/javascript-functional-programming/): مفاهیم و الگوهای برنامه‌نویسی تابعی در جاوااسکریپت.
+- [درک Prototype در جاوا اسکریپت: وراثت بدون کلاس](https://husen-hn.github.io/husen/fa/blog/javascript-prototype/): زنجیره Prototype و تفاوت آن با وراثت کلاسی.

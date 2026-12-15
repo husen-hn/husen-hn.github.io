@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/urls';
 import { useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/ui';
 
@@ -16,7 +17,7 @@ const year = new Date().getFullYear();
       © {year} {t('railName')} · {lang === 'fa' ? 'ارومیه' : 'Urmia'}, {lang === 'fa' ? 'ایران' : 'Iran'} · {lang === 'fa' ? 'همکاری ریموت با سراسر دنیا' : 'Remote Worldwide'}
     </span>
     <div class="flex items-center gap-gutter-lg">
-      <a href={`/${lang}/resume/`} class="hover:text-light-primary transition-colors">{t('navResume')}</a>
+      <a href={withBase(`/${lang}/resume/`)} class="hover:text-light-primary transition-colors">{t('navResume')}</a>
       <a href="https://www.linkedin.com/in/hossein-hassannejad" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary transition-colors">LinkedIn</a>
       <a href="https://github.com/husen-hn" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary transition-colors">GitHub</a>
       <a href="mailto:husen.hn@proton.me" class="hover:text-light-primary transition-colors">Email</a>
